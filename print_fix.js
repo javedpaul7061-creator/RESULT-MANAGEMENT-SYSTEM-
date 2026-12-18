@@ -703,7 +703,11 @@
 
   function styleGradeCell(td, shortGrade) {
     var cls = "g-" + (shortGrade || "").toLowerCase();
-    td.innerHTML = '<span class="dg-grade-pill ' + cls + '">' + shortGrade + "</span>";
+    var span = document.createElement("span");
+    span.className = "dg-grade-pill " + cls;
+    span.textContent = shortGrade || "";
+    td.textContent = "";
+    td.appendChild(span);
   }
 
   function patchMarksTable(card) {
