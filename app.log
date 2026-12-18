@@ -1,0 +1,1661 @@
+2026-12-15 10:53:41 | INFO    | ============================================================
+2026-12-15 10:53:41 | INFO    | Dev Gurukul Report Card Generator starting...
+2026-12-15 10:53:41 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 10:53:41 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 10:53:41 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 10:53:41 | INFO    | ============================================================
+2026-12-15 10:53:41 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 10:53:42 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 10:53:42 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 10:55:43 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 10:55:44 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 10:55:50 | INFO    | State saved (4926332 bytes, updated_at=2026-12-15T10:55:50)
+2026-12-15 10:55:51 | INFO    | Daily backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\backups\auto_backup_2026-12-15.db
+2026-12-15 10:55:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 10:56:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 10:56:12 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 10:56:44 | INFO    | State saved (4926331 bytes, updated_at=2026-12-15T10:56:43)
+2026-12-15 10:56:44 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 10:56:47 | INFO    | State saved (4926332 bytes, updated_at=2026-12-15T10:56:46)
+2026-12-15 10:56:47 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 10:56:50 | INFO    | State saved (4926332 bytes, updated_at=2026-12-15T10:56:50)
+2026-12-15 10:56:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 10:56:54 | INFO    | State saved (4926331 bytes, updated_at=2026-12-15T10:56:54)
+2026-12-15 10:56:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 10:57:02 | INFO    | State saved (4926331 bytes, updated_at=2026-12-15T10:57:02)
+2026-12-15 10:57:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 11:01:08 | INFO    | HTTP 127.0.0.1 - "GET /api/db-info HTTP/1.1" 200 -
+2026-12-15 11:02:27 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-15 11:02:27 | INFO    | HTTP 127.0.0.1 - "GET /api/health HTTP/1.1" 404 -
+2026-12-15 11:06:57 | INFO    | HTTP 127.0.0.1 - "GET /api/db-info HTTP/1.1" 200 -
+2026-12-15 11:06:57 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:06:58 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:07:06 | INFO    | State saved (4926332 bytes, updated_at=2026-12-15T11:07:06)
+2026-12-15 11:07:06 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 11:07:07 | INFO    | State saved (4926331 bytes, updated_at=2026-12-15T11:07:06)
+2026-12-15 11:07:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 11:07:47 | INFO    | State saved (4926331 bytes, updated_at=2026-12-15T11:07:46)
+2026-12-15 11:07:47 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 11:13:14 | INFO    | ============================================================
+2026-12-15 11:13:14 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.1.0)
+2026-12-15 11:13:14 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:13:14 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:13:14 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:13:14 | INFO    | ============================================================
+2026-12-15 11:13:15 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:13:15 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:13:16 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:13:16 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:13:48 | INFO    | HTTP 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+2026-12-15 11:13:55 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:13:55 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:15:19 | INFO    | ============================================================
+2026-12-15 11:15:19 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.2.0)
+2026-12-15 11:15:19 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:15:19 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:15:19 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:15:19 | INFO    | ============================================================
+2026-12-15 11:15:19 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:15:19 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:15:20 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:15:20 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:16:19 | INFO    | ============================================================
+2026-12-15 11:16:19 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.2.0)
+2026-12-15 11:16:19 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:16:19 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:16:19 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:16:19 | INFO    | ============================================================
+2026-12-15 11:16:20 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:16:20 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:16:21 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:16:21 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:17:34 | INFO    | HTTP 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+2026-12-15 11:20:36 | INFO    | ============================================================
+2026-12-15 11:20:36 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.3.0)
+2026-12-15 11:20:36 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:20:36 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:20:36 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 11:20:36 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:20:36 | INFO    | ============================================================
+2026-12-15 11:20:37 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:20:37 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:20:38 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:20:38 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:31:37 | INFO    | ============================================================
+2026-12-15 11:31:37 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.4.0)
+2026-12-15 11:31:37 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:31:37 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:31:37 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 11:31:37 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:31:37 | INFO    | ============================================================
+2026-12-15 11:31:38 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:31:38 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:31:39 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:31:39 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:34:46 | INFO    | ============================================================
+2026-12-15 11:34:46 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.4.0)
+2026-12-15 11:34:46 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:34:46 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:34:46 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 11:34:46 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:34:46 | INFO    | ============================================================
+2026-12-15 11:34:46 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:34:46 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:34:47 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:34:48 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:35:30 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:36:00 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:36:15 | INFO    | HTTP 127.0.0.1 - "GET /api/health HTTP/1.1" 200 -
+2026-12-15 11:36:18 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:36:18 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:36:30 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:37:01 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:41:40 | INFO    | ============================================================
+2026-12-15 11:41:40 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.5.0)
+2026-12-15 11:41:40 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:41:40 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:41:40 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 11:41:40 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:41:40 | INFO    | ============================================================
+2026-12-15 11:41:41 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=9863168 bytes
+2026-12-15 11:41:41 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:41:41 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:41:42 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:41:46 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:41:57 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:42:07 | INFO    | VACUUM complete: 9863168 -> 4935680 bytes (saved 4927488 bytes)
+2026-12-15 11:42:07 | INFO    | HTTP 127.0.0.1 - "POST /api/db/vacuum HTTP/1.1" 200 -
+2026-12-15 11:42:10 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:42:41 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:43:11 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:43:16 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:43:16 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:45:53 | INFO    | State saved (14255 bytes, updated_at=2026-12-15T11:45:53) photos: extracted=3 written=2 errors=0
+2026-12-15 11:45:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 11:48:48 | INFO    | ============================================================
+2026-12-15 11:48:48 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 11:48:48 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 11:48:48 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 11:48:48 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 11:48:48 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 11:48:48 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 11:48:48 | INFO    | ============================================================
+2026-12-15 11:48:48 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=4947968 bytes
+2026-12-15 11:48:48 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 11:48:49 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 11:48:49 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 11:48:49 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 11:53:08 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:53:38 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:54:09 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 11:54:38 | INFO    | VACUUM complete: 4947968 -> 20480 bytes (saved 4927488 bytes)
+2026-12-15 11:54:38 | INFO    | HTTP 127.0.0.1 - "POST /api/db/vacuum HTTP/1.1" 200 -
+2026-12-15 11:54:39 | INFO    | HTTP 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-15 12:01:20 | INFO    | ============================================================
+2026-12-15 12:01:20 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:01:20 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:01:20 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:01:20 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:01:20 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:01:20 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:01:20 | INFO    | ============================================================
+2026-12-15 12:01:21 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=20480 bytes
+2026-12-15 12:01:21 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:01:22 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:01:22 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 12:01:22 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 12:01:26 | INFO    | State saved (14254 bytes, updated_at=2026-12-15T12:01:26) photos: extracted=3 written=0 errors=0
+2026-12-15 12:01:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 12:10:19 | INFO    | ============================================================
+2026-12-15 12:10:19 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:10:19 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:10:19 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:10:19 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:10:19 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:10:19 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:10:19 | INFO    | ============================================================
+2026-12-15 12:10:19 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 12:10:19 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:10:20 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:10:20 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts.css HTTP/1.1" 200 -
+2026-12-15 12:10:20 | INFO    | HTTP 127.0.0.1 - "GET /vendor/qrcode.min.js HTTP/1.1" 200 -
+2026-12-15 12:10:20 | INFO    | HTTP 127.0.0.1 - "GET /vendor/xlsx.full.min.js HTTP/1.1" 200 -
+2026-12-15 12:10:21 | INFO    | HTTP 127.0.0.1 - "GET /vendor/tailwindcss.js HTTP/1.1" 200 -
+2026-12-15 12:10:21 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_6.woff2 HTTP/1.1" 200 -
+2026-12-15 12:11:24 | INFO    | ============================================================
+2026-12-15 12:11:24 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:11:24 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:11:24 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:11:24 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:11:24 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:11:24 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:11:24 | INFO    | ============================================================
+2026-12-15 12:11:24 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 12:11:24 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:11:25 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:16:37 | INFO    | ============================================================
+2026-12-15 12:16:37 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:16:37 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:16:37 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:16:37 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:16:37 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:16:37 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:16:37 | INFO    | ============================================================
+2026-12-15 12:16:37 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 12:16:37 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:16:38 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:53:30 | INFO    | ============================================================
+2026-12-15 12:53:30 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:53:30 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:53:30 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:53:30 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:53:30 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:53:30 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:53:30 | INFO    | ============================================================
+2026-12-15 12:53:30 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 12:53:30 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:53:31 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:53:31 | INFO    | HTTP 127.0.0.1 - code 404, message Vendor file not found
+2026-12-15 12:53:31 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 12:53:31 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 12:53:31 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 12:53:31 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_39.woff2 HTTP/1.1" 200 -
+2026-12-15 12:54:05 | INFO    | State saved (14255 bytes, updated_at=2026-12-15T12:54:05) photos: extracted=3 written=0 errors=0
+2026-12-15 12:54:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 12:55:06 | INFO    | ============================================================
+2026-12-15 12:55:06 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 12:55:06 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 12:55:06 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 12:55:06 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 12:55:06 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 12:55:06 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 12:55:06 | INFO    | ============================================================
+2026-12-15 12:55:06 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 12:55:06 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 12:55:07 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 12:55:07 | INFO    | HTTP 127.0.0.1 - code 404, message Vendor file not found
+2026-12-15 12:55:07 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 12:55:07 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 12:55:07 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 13:03:03 | INFO    | ============================================================
+2026-12-15 13:03:03 | INFO    | Dev Gurukul Report Card Generator starting... (version 2.6.0)
+2026-12-15 13:03:03 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC
+2026-12-15 13:03:03 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\dev_gurukul_report_cards.db
+2026-12-15 13:03:03 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\photos
+2026-12-15 13:03:03 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\ui\vendor
+2026-12-15 13:03:03 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC\logs\app.log
+2026-12-15 13:03:03 | INFO    | ============================================================
+2026-12-15 13:03:04 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 13:03:04 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 13:03:05 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 13:03:05 | INFO    | HTTP 127.0.0.1 - code 404, message Vendor file not found
+2026-12-15 13:03:05 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 13:03:05 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 13:03:05 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 13:04:12 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-15 13:04:12 | INFO    | HTTP 127.0.0.1 - "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+2026-12-15 13:04:12 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-15 13:04:12 | INFO    | HTTP 127.0.0.1 - "GET /sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map HTTP/1.1" 404 -
+2026-12-15 14:47:40 | INFO    | ============================================================
+2026-12-15 14:47:40 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.0)
+2026-12-15 14:47:40 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 14:47:40 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 14:47:40 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 14:47:40 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 14:47:40 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 14:47:40 | INFO    | ============================================================
+2026-12-15 14:47:41 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 14:47:41 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 14:47:42 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 14:47:42 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 14:52:55 | INFO    | ============================================================
+2026-12-15 14:52:55 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.0)
+2026-12-15 14:52:55 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 14:52:55 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 14:52:55 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 14:52:55 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 14:52:55 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 14:52:55 | INFO    | ============================================================
+2026-12-15 14:52:55 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 14:52:55 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 14:52:56 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 14:52:56 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:00:54 | INFO    | ============================================================
+2026-12-15 15:00:54 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.0)
+2026-12-15 15:00:54 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:00:54 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:00:54 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:00:54 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:00:54 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:00:54 | INFO    | ============================================================
+2026-12-15 15:00:54 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:00:54 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:00:55 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:00:55 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:00:55 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:00:55 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:00:55 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:00:56 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:00:56 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:15:37 | INFO    | ============================================================
+2026-12-15 15:15:37 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.1)
+2026-12-15 15:15:37 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:15:37 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:15:37 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:15:37 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:15:37 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:15:37 | INFO    | ============================================================
+2026-12-15 15:15:37 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:15:37 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:15:38 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:15:38 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:15:38 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:15:38 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:15:38 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:15:39 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:15:39 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:19:01 | INFO    | ============================================================
+2026-12-15 15:19:01 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.1)
+2026-12-15 15:19:01 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:19:01 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:19:01 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:19:01 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:19:01 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:19:01 | INFO    | ============================================================
+2026-12-15 15:19:01 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:19:01 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:19:02 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:19:02 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:23:23 | INFO    | ============================================================
+2026-12-15 15:23:23 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.1)
+2026-12-15 15:23:23 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:23:23 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:23:23 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:23:23 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:23:23 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:23:23 | INFO    | ============================================================
+2026-12-15 15:23:23 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:23:23 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:23:24 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:23:24 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:47:13 | INFO    | ============================================================
+2026-12-15 15:47:13 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.2)
+2026-12-15 15:47:13 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:47:13 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:47:13 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:47:13 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:47:13 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:47:13 | INFO    | ============================================================
+2026-12-15 15:47:13 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:47:13 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:47:14 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:47:14 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:47:14 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:47:14 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:47:14 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:47:15 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:47:15 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 15:50:11 | INFO    | ============================================================
+2026-12-15 15:50:11 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.2)
+2026-12-15 15:50:11 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 15:50:11 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 15:50:11 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 15:50:11 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 15:50:11 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 15:50:11 | INFO    | ============================================================
+2026-12-15 15:50:11 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 15:50:11 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 15:50:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 15:50:12 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 15:50:12 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 15:50:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 15:50:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 15:50:13 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 15:50:13 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 16:07:47 | INFO    | ============================================================
+2026-12-15 16:07:47 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.3)
+2026-12-15 16:07:47 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 16:07:47 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 16:07:47 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 16:07:47 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 16:07:47 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 16:07:47 | INFO    | ============================================================
+2026-12-15 16:07:48 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 16:07:48 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 16:07:49 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 16:07:49 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 16:24:03 | INFO    | ============================================================
+2026-12-15 16:24:03 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.4)
+2026-12-15 16:24:03 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 16:24:03 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 16:24:03 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 16:24:03 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 16:24:03 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 16:24:03 | INFO    | ============================================================
+2026-12-15 16:24:04 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 16:24:04 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 16:24:05 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 16:24:05 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 16:24:49 | INFO    | ============================================================
+2026-12-15 16:24:49 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.4)
+2026-12-15 16:24:49 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 16:24:49 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 16:24:49 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 16:24:49 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 16:24:49 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 16:24:49 | INFO    | ============================================================
+2026-12-15 16:24:49 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 16:24:49 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 16:24:50 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 16:24:50 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 16:24:50 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 16:24:50 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 16:24:50 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 16:24:51 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 16:24:51 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 16:27:35 | INFO    | ============================================================
+2026-12-15 16:27:35 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.4)
+2026-12-15 16:27:35 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 16:27:35 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 16:27:35 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 16:27:35 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 16:27:35 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 16:27:35 | INFO    | ============================================================
+2026-12-15 16:27:36 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 16:27:36 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - code 404, message Static file not found
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - "GET /vendor/print_fix_v2.js HTTP/1.1" 404 -
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 16:27:37 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 16:27:37 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-15 16:27:52 | INFO    | State saved (14257 bytes, updated_at=2026-12-15T16:27:52) photos: extracted=3 written=0 errors=0
+2026-12-15 16:27:52 | INFO    | Daily photos backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\backups\photos_2026-12-15
+2026-12-15 16:27:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:27:53 | INFO    | State saved (14256 bytes, updated_at=2026-12-15T16:27:53) photos: extracted=3 written=0 errors=0
+2026-12-15 16:27:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:27:57 | INFO    | State saved (14257 bytes, updated_at=2026-12-15T16:27:57) photos: extracted=3 written=0 errors=0
+2026-12-15 16:27:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:28:07 | INFO    | State saved (14258 bytes, updated_at=2026-12-15T16:28:07) photos: extracted=3 written=0 errors=0
+2026-12-15 16:28:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:28:11 | INFO    | State saved (14258 bytes, updated_at=2026-12-15T16:28:11) photos: extracted=3 written=0 errors=0
+2026-12-15 16:28:11 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:28:27 | INFO    | State saved (14259 bytes, updated_at=2026-12-15T16:28:27) photos: extracted=3 written=0 errors=0
+2026-12-15 16:28:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:28:27 | INFO    | State saved (14258 bytes, updated_at=2026-12-15T16:28:27) photos: extracted=3 written=0 errors=0
+2026-12-15 16:28:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:28:58 | INFO    | State saved (14258 bytes, updated_at=2026-12-15T16:28:58) photos: extracted=3 written=0 errors=0
+2026-12-15 16:28:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-15 16:55:59 | INFO    | ============================================================
+2026-12-15 16:55:59 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.5)
+2026-12-15 16:55:59 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-15 16:55:59 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-15 16:55:59 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-15 16:55:59 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-15 16:55:59 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-15 16:55:59 | INFO    | ============================================================
+2026-12-15 16:55:59 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-15 16:55:59 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-15 16:56:00 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-15 16:56:00 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-15 16:56:00 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-15 16:56:01 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-15 16:56:01 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 10:23:43 | INFO    | ============================================================
+2026-12-16 10:23:43 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.6)
+2026-12-16 10:23:43 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 10:23:43 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 10:23:43 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 10:23:43 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 10:23:43 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 10:23:43 | INFO    | ============================================================
+2026-12-16 10:23:43 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 10:23:43 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 10:23:44 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 10:23:44 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 10:23:44 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 10:23:45 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 10:23:45 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 10:24:02 | INFO    | State saved (14259 bytes, updated_at=2026-12-16T10:24:02) photos: extracted=3 written=0 errors=0
+2026-12-16 10:24:02 | INFO    | Daily DB backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\backups\auto_backup_2026-12-16.db
+2026-12-16 10:24:02 | INFO    | Daily photos backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\backups\photos_2026-12-16
+2026-12-16 10:24:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 12:07:10 | INFO    | ============================================================
+2026-12-16 12:07:10 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.6)
+2026-12-16 12:07:10 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 12:07:10 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 12:07:10 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 12:07:10 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 12:07:10 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 12:07:10 | INFO    | ============================================================
+2026-12-16 12:07:10 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 12:07:10 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 12:07:11 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 12:07:11 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 12:07:11 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 12:07:12 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 12:07:12 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 12:10:33 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 12:10:33 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 12:10:33 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 12:10:33 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 12:10:33 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 12:37:32 | INFO    | ============================================================
+2026-12-16 12:37:32 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.7)
+2026-12-16 12:37:32 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 12:37:32 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 12:37:32 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 12:37:32 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 12:37:32 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 12:37:32 | INFO    | ============================================================
+2026-12-16 12:37:32 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 12:37:32 | INFO    | Server listening at http://127.0.0.1:18765/
+2026-12-16 12:40:17 | INFO    | ============================================================
+2026-12-16 12:40:17 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.7)
+2026-12-16 12:40:17 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 12:40:17 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 12:40:17 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 12:40:17 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 12:40:17 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 12:40:17 | INFO    | ============================================================
+2026-12-16 12:40:17 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 12:40:17 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 12:40:18 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 12:40:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 12:40:19 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 12:40:19 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 12:40:19 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 13:06:24 | INFO    | ============================================================
+2026-12-16 13:06:24 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.8)
+2026-12-16 13:06:24 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 13:06:24 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 13:06:24 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 13:06:24 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 13:06:24 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 13:06:24 | INFO    | ============================================================
+2026-12-16 13:06:25 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 13:06:25 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 13:06:26 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-16 13:06:26 | INFO    | HTTP 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-16 13:13:52 | INFO    | ============================================================
+2026-12-16 13:13:52 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.9)
+2026-12-16 13:13:52 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 13:13:52 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 13:13:52 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 13:13:52 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 13:13:52 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 13:13:52 | INFO    | ============================================================
+2026-12-16 13:13:52 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 13:13:52 | INFO    | Server listening at http://127.0.0.1:18765/
+2026-12-16 13:18:18 | INFO    | ============================================================
+2026-12-16 13:18:18 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.9)
+2026-12-16 13:18:18 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 13:18:18 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 13:18:18 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 13:18:18 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 13:18:18 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 13:18:18 | INFO    | ============================================================
+2026-12-16 13:18:18 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 13:18:18 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 13:18:19 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 13:18:19 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 13:18:19 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 13:18:19 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 13:18:19 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 13:18:19 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_39.woff2 HTTP/1.1" 200 -
+2026-12-16 13:18:36 | INFO    | State saved (14240 bytes, updated_at=2026-12-16T13:18:36) photos: extracted=3 written=0 errors=0
+2026-12-16 13:18:36 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 13:18:38 | INFO    | State saved (14240 bytes, updated_at=2026-12-16T13:18:38) photos: extracted=3 written=0 errors=0
+2026-12-16 13:18:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 13:19:55 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 13:19:55 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 13:19:55 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 13:19:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/qrcode.min.js HTTP/1.1" 200 -
+2026-12-16 13:19:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/xlsx.full.min.js HTTP/1.1" 200 -
+2026-12-16 13:19:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/tailwindcss.js HTTP/1.1" 200 -
+2026-12-16 13:19:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts.css HTTP/1.1" 200 -
+2026-12-16 13:19:56 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_39.woff2 HTTP/1.1" 200 -
+2026-12-16 13:19:57 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 13:19:57 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 13:19:57 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_6.woff2 HTTP/1.1" 200 -
+2026-12-16 13:19:57 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-16 13:19:57 | INFO    | HTTP 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-16 14:29:17 | INFO    | ============================================================
+2026-12-16 14:29:17 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.10)
+2026-12-16 14:29:17 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 14:29:17 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 14:29:17 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 14:29:17 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 14:29:17 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 14:29:17 | INFO    | ============================================================
+2026-12-16 14:29:17 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 14:29:17 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 14:29:18 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 14:29:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 14:29:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 14:29:19 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 14:29:19 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 14:31:30 | INFO    | ============================================================
+2026-12-16 14:31:30 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.10)
+2026-12-16 14:31:30 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 14:31:30 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 14:31:30 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 14:31:30 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 14:31:30 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 14:31:30 | INFO    | ============================================================
+2026-12-16 14:31:30 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 14:31:30 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 14:31:31 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 14:31:32 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 14:31:32 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 14:31:32 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 14:31:32 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 14:31:58 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 14:31:58 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 14:31:58 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 14:31:59 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 14:31:59 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 14:46:11 | INFO    | ============================================================
+2026-12-16 14:46:11 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.11)
+2026-12-16 14:46:11 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 14:46:11 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 14:46:11 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 14:46:11 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 14:46:11 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 14:46:11 | INFO    | ============================================================
+2026-12-16 14:46:11 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 14:46:11 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 14:46:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 14:46:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 14:46:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 14:46:13 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 14:46:13 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 15:03:45 | INFO    | ============================================================
+2026-12-16 15:03:45 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.12)
+2026-12-16 15:03:45 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 15:03:45 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 15:03:45 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 15:03:45 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 15:03:45 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 15:03:45 | INFO    | ============================================================
+2026-12-16 15:03:45 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 15:03:45 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 15:03:46 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 15:03:46 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 15:03:46 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 15:03:47 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 15:03:47 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 15:04:53 | INFO    | State saved (14354 bytes, updated_at=2026-12-16T15:04:53) photos: extracted=3 written=0 errors=0
+2026-12-16 15:04:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:04:56 | INFO    | State saved (14354 bytes, updated_at=2026-12-16T15:04:56) photos: extracted=3 written=0 errors=0
+2026-12-16 15:04:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:22:47 | INFO    | ============================================================
+2026-12-16 15:22:47 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.13)
+2026-12-16 15:22:47 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 15:22:47 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 15:22:47 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 15:22:47 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 15:22:47 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 15:22:47 | INFO    | ============================================================
+2026-12-16 15:22:47 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 15:22:47 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 15:22:48 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 15:22:48 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css HTTP/1.1" 200 -
+2026-12-16 15:22:48 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js HTTP/1.1" 200 -
+2026-12-16 15:22:49 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-16 15:22:49 | INFO    | HTTP 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-16 15:22:49 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 15:22:49 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 15:22:56 | INFO    | State saved (14350 bytes, updated_at=2026-12-16T15:22:56) photos: extracted=3 written=0 errors=0
+2026-12-16 15:22:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:22:57 | INFO    | State saved (14351 bytes, updated_at=2026-12-16T15:22:57) photos: extracted=3 written=0 errors=0
+2026-12-16 15:22:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:22:57 | INFO    | State saved (14350 bytes, updated_at=2026-12-16T15:22:57) photos: extracted=3 written=0 errors=0
+2026-12-16 15:22:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:23:03 | INFO    | State saved (14351 bytes, updated_at=2026-12-16T15:23:03) photos: extracted=3 written=0 errors=0
+2026-12-16 15:23:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:23:05 | INFO    | State saved (14305 bytes, updated_at=2026-12-16T15:23:05) photos: extracted=3 written=0 errors=0
+2026-12-16 15:23:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:23:08 | INFO    | State saved (14305 bytes, updated_at=2026-12-16T15:23:08) photos: extracted=3 written=0 errors=0
+2026-12-16 15:23:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:33:52 | INFO    | ============================================================
+2026-12-16 15:33:52 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.14)
+2026-12-16 15:33:52 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 15:33:52 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 15:33:52 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 15:33:52 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 15:33:52 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 15:33:52 | INFO    | ============================================================
+2026-12-16 15:33:52 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 15:33:52 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 15:33:53 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 15:33:53 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.14 HTTP/1.1" 200 -
+2026-12-16 15:33:53 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.14 HTTP/1.1" 200 -
+2026-12-16 15:33:54 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 15:33:54 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 15:34:02 | INFO    | State saved (14305 bytes, updated_at=2026-12-16T15:34:02) photos: extracted=3 written=0 errors=0
+2026-12-16 15:34:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:34:11 | INFO    | ============================================================
+2026-12-16 15:34:11 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.14)
+2026-12-16 15:34:11 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 15:34:11 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 15:34:11 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 15:34:11 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 15:34:11 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 15:34:11 | INFO    | ============================================================
+2026-12-16 15:34:11 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 15:34:11 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 15:34:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 15:34:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.14 HTTP/1.1" 200 -
+2026-12-16 15:34:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.14 HTTP/1.1" 200 -
+2026-12-16 15:34:13 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 15:34:13 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 15:34:39 | INFO    | State saved (14351 bytes, updated_at=2026-12-16T15:34:39) photos: extracted=3 written=0 errors=0
+2026-12-16 15:34:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:34:42 | INFO    | State saved (14351 bytes, updated_at=2026-12-16T15:34:42) photos: extracted=3 written=0 errors=0
+2026-12-16 15:34:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 15:57:13 | INFO    | ============================================================
+2026-12-16 15:57:13 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.14)
+2026-12-16 15:57:13 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 15:57:13 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 15:57:13 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 15:57:13 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 15:57:13 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 15:57:13 | INFO    | ============================================================
+2026-12-16 15:57:13 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 15:57:13 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 16:12:07 | INFO    | ============================================================
+2026-12-16 16:12:07 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.15)
+2026-12-16 16:12:07 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-16 16:12:07 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-16 16:12:07 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-16 16:12:07 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-16 16:12:07 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-16 16:12:07 | INFO    | ============================================================
+2026-12-16 16:12:07 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-16 16:12:07 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-16 16:12:08 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 16:12:08 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.15 HTTP/1.1" 200 -
+2026-12-16 16:12:08 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.15 HTTP/1.1" 200 -
+2026-12-16 16:12:09 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 16:12:09 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-16 16:12:21 | INFO    | State saved (14305 bytes, updated_at=2026-12-16T16:12:21) photos: extracted=3 written=0 errors=0
+2026-12-16 16:12:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 16:12:23 | INFO    | State saved (14305 bytes, updated_at=2026-12-16T16:12:23) photos: extracted=3 written=0 errors=0
+2026-12-16 16:12:23 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-16 16:13:35 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-16 16:13:35 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.15 HTTP/1.1" 200 -
+2026-12-16 16:13:35 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.15 HTTP/1.1" 200 -
+2026-12-16 16:13:35 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-16 16:13:36 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:28:31 | INFO    | ============================================================
+2026-12-17 12:28:32 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.16)
+2026-12-17 12:28:32 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 12:28:32 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 12:28:32 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 12:28:32 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 12:28:32 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 12:28:32 | INFO    | ============================================================
+2026-12-17 12:28:32 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 12:28:32 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.16 HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.16 HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /vendor/qrcode.min.js HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /vendor/xlsx.full.min.js HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /vendor/tailwindcss.js HTTP/1.1" 200 -
+2026-12-17 12:28:33 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts.css HTTP/1.1" 200 -
+2026-12-17 12:28:34 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_6.woff2 HTTP/1.1" 200 -
+2026-12-17 12:28:34 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 12:28:34 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:32:00 | INFO    | ============================================================
+2026-12-17 12:32:00 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.17)
+2026-12-17 12:32:00 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 12:32:00 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 12:32:00 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 12:32:00 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 12:32:00 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 12:32:00 | INFO    | ============================================================
+2026-12-17 12:32:00 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 12:32:00 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 12:32:01 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 12:32:01 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.17 HTTP/1.1" 200 -
+2026-12-17 12:32:01 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.17 HTTP/1.1" 200 -
+2026-12-17 12:32:02 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 12:32:02 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:32:50 | INFO    | State saved (14304 bytes, updated_at=2026-12-17T12:32:50) photos: extracted=3 written=0 errors=0
+2026-12-17 12:32:50 | INFO    | Daily DB backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\backups\auto_backup_2026-12-17.db
+2026-12-17 12:32:50 | INFO    | Daily photos backup created: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\backups\photos_2026-12-17
+2026-12-17 12:32:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:33:02 | INFO    | State saved (14304 bytes, updated_at=2026-12-17T12:33:02) photos: extracted=3 written=0 errors=0
+2026-12-17 12:33:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:33:04 | INFO    | State saved (14304 bytes, updated_at=2026-12-17T12:33:04) photos: extracted=3 written=0 errors=0
+2026-12-17 12:33:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:31 | INFO    | State saved (14305 bytes, updated_at=2026-12-17T12:34:31) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:32 | INFO    | State saved (14306 bytes, updated_at=2026-12-17T12:34:32) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:32 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:33 | INFO    | State saved (14307 bytes, updated_at=2026-12-17T12:34:33) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:33 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:34 | INFO    | State saved (14308 bytes, updated_at=2026-12-17T12:34:34) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:35 | INFO    | State saved (14309 bytes, updated_at=2026-12-17T12:34:35) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:39 | INFO    | State saved (14310 bytes, updated_at=2026-12-17T12:34:39) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:43 | INFO    | State saved (14311 bytes, updated_at=2026-12-17T12:34:43) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:50 | INFO    | State saved (14312 bytes, updated_at=2026-12-17T12:34:50) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:54 | INFO    | State saved (14313 bytes, updated_at=2026-12-17T12:34:54) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:55 | INFO    | State saved (14312 bytes, updated_at=2026-12-17T12:34:55) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:55 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:56 | INFO    | State saved (14313 bytes, updated_at=2026-12-17T12:34:56) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:57 | INFO    | State saved (14314 bytes, updated_at=2026-12-17T12:34:57) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:34:58 | INFO    | State saved (14315 bytes, updated_at=2026-12-17T12:34:58) photos: extracted=3 written=0 errors=0
+2026-12-17 12:34:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:00 | INFO    | State saved (14316 bytes, updated_at=2026-12-17T12:34:59) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:00 | INFO    | State saved (14317 bytes, updated_at=2026-12-17T12:35:00) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:02 | INFO    | State saved (14318 bytes, updated_at=2026-12-17T12:35:02) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:02 | INFO    | State saved (14319 bytes, updated_at=2026-12-17T12:35:02) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:04 | INFO    | State saved (14320 bytes, updated_at=2026-12-17T12:35:04) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:07 | INFO    | State saved (14321 bytes, updated_at=2026-12-17T12:35:07) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:08 | INFO    | State saved (14320 bytes, updated_at=2026-12-17T12:35:08) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:35:11 | INFO    | State saved (14320 bytes, updated_at=2026-12-17T12:35:11) photos: extracted=3 written=0 errors=0
+2026-12-17 12:35:11 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:44:42 | INFO    | State saved (14320 bytes, updated_at=2026-12-17T12:44:42) photos: extracted=3 written=0 errors=0
+2026-12-17 12:44:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:47:16 | INFO    | ============================================================
+2026-12-17 12:47:16 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.18)
+2026-12-17 12:47:16 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 12:47:16 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 12:47:16 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 12:47:16 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 12:47:16 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 12:47:16 | INFO    | ============================================================
+2026-12-17 12:47:17 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 12:47:17 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 12:47:18 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 12:47:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.18 HTTP/1.1" 200 -
+2026-12-17 12:47:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.18 HTTP/1.1" 200 -
+2026-12-17 12:47:18 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 12:47:18 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:08 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 12:50:08 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.18 HTTP/1.1" 200 -
+2026-12-17 12:50:08 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.18 HTTP/1.1" 200 -
+2026-12-17 12:50:08 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 12:50:08 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:34 | INFO    | State saved (14318 bytes, updated_at=2026-12-17T12:50:34) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:39 | INFO    | State saved (14316 bytes, updated_at=2026-12-17T12:50:39) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:41 | INFO    | State saved (14318 bytes, updated_at=2026-12-17T12:50:41) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:41 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:41 | INFO    | State saved (14316 bytes, updated_at=2026-12-17T12:50:41) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:41 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:48 | INFO    | State saved (14318 bytes, updated_at=2026-12-17T12:50:48) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:49 | INFO    | State saved (14316 bytes, updated_at=2026-12-17T12:50:49) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:50:51 | INFO    | State saved (14316 bytes, updated_at=2026-12-17T12:50:51) photos: extracted=3 written=0 errors=0
+2026-12-17 12:50:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:51:12 | INFO    | State saved (14317 bytes, updated_at=2026-12-17T12:51:11) photos: extracted=3 written=0 errors=0
+2026-12-17 12:51:12 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:52:27 | INFO    | State saved (14317 bytes, updated_at=2026-12-17T12:52:27) photos: extracted=3 written=0 errors=0
+2026-12-17 12:52:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:52:30 | INFO    | State saved (14317 bytes, updated_at=2026-12-17T12:52:30) photos: extracted=3 written=0 errors=0
+2026-12-17 12:52:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:17 | INFO    | ============================================================
+2026-12-17 12:57:17 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.19)
+2026-12-17 12:57:17 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 12:57:17 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 12:57:17 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 12:57:17 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 12:57:17 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 12:57:17 | INFO    | ============================================================
+2026-12-17 12:57:17 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 12:57:17 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 12:57:18 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 12:57:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.19 HTTP/1.1" 200 -
+2026-12-17 12:57:18 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.19 HTTP/1.1" 200 -
+2026-12-17 12:57:18 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 12:57:18 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:40 | INFO    | State saved (14385 bytes, updated_at=2026-12-17T12:57:40) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:42 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:42) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:47 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:47) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:47 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:48 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:48) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:54 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:54) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:55 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:55) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:55 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:57:57 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T12:57:57) photos: extracted=3 written=0 errors=0
+2026-12-17 12:57:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 12:58:23 | INFO    | State saved (14386 bytes, updated_at=2026-12-17T12:58:23) photos: extracted=3 written=0 errors=0
+2026-12-17 12:58:23 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:01:04 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T13:01:04) photos: extracted=3 written=0 errors=0
+2026-12-17 13:01:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:01:04 | INFO    | State saved (14386 bytes, updated_at=2026-12-17T13:01:04) photos: extracted=3 written=0 errors=0
+2026-12-17 13:01:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:01:24 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T13:01:24) photos: extracted=3 written=0 errors=0
+2026-12-17 13:01:24 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:01:25 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T13:01:24) photos: extracted=3 written=0 errors=0
+2026-12-17 13:01:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:01:26 | INFO    | State saved (14387 bytes, updated_at=2026-12-17T13:01:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:01:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:08:36 | INFO    | ============================================================
+2026-12-17 13:08:36 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.20)
+2026-12-17 13:08:36 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 13:08:36 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 13:08:36 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 13:08:36 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 13:08:36 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 13:08:36 | INFO    | ============================================================
+2026-12-17 13:08:37 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 13:08:37 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 13:08:38 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 13:08:38 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.20 HTTP/1.1" 200 -
+2026-12-17 13:08:38 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.20 HTTP/1.1" 200 -
+2026-12-17 13:08:38 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 13:08:38 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:26 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:30 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:30) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:31 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:31) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:33 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:33) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:33 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:40 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:40) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:41 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:41) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:41 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:43 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:43) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:45 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:45) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:45 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:46 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:46) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:46 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:47 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:47) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:47 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:48 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:48) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:49 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:50 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:50) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:51 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:51) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:52 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:52 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:09:54 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:09:54) photos: extracted=3 written=0 errors=0
+2026-12-17 13:09:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:10:03 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:10:03) photos: extracted=3 written=0 errors=0
+2026-12-17 13:10:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:10:06 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:10:06) photos: extracted=3 written=0 errors=0
+2026-12-17 13:10:06 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:04 | INFO    | ============================================================
+2026-12-17 13:16:04 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.21)
+2026-12-17 13:16:04 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 13:16:04 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 13:16:04 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 13:16:04 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 13:16:04 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 13:16:04 | INFO    | ============================================================
+2026-12-17 13:16:04 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 13:16:04 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 13:16:05 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 13:16:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.21 HTTP/1.1" 200 -
+2026-12-17 13:16:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.21 HTTP/1.1" 200 -
+2026-12-17 13:16:06 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 13:16:06 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:16 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:16) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:16 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:20 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:20) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:26 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:29 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:29) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:30 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:30) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:34 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:34) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:36 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:36) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:36 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:37 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:37) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:37 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:38 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:38) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:39 | INFO    | State saved (14410 bytes, updated_at=2026-12-17T13:16:39) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:42 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:42) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:44 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:44) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:44 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:45 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:45) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:45 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:46 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:46) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:46 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:47 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:47) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:47 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:49 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:50 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:50) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:52 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:54 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:54) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:16:56 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:16:56) photos: extracted=3 written=0 errors=0
+2026-12-17 13:16:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:26:49 | INFO    | ============================================================
+2026-12-17 13:26:49 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.22)
+2026-12-17 13:26:49 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 13:26:49 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 13:26:49 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 13:26:49 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 13:26:49 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 13:26:49 | INFO    | ============================================================
+2026-12-17 13:26:50 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 13:26:50 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 13:26:51 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 13:26:51 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.22 HTTP/1.1" 200 -
+2026-12-17 13:26:51 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.22 HTTP/1.1" 200 -
+2026-12-17 13:26:51 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 13:26:51 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 13:26:51 | INFO    | HTTP 127.0.0.1 - "GET /vendor/fonts/font_39.woff2 HTTP/1.1" 200 -
+2026-12-17 13:26:59 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:26:59) photos: extracted=3 written=0 errors=0
+2026-12-17 13:26:59 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:01 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:01) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:02 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:02) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:02 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:02) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:03 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:03) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:04 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:04) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:08 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:08) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:10 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:10) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:10 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:13 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:13) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:13 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:15 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:15) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:15 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:16 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:16) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:16 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:25 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:25) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:26 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:27 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:27) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:42 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:42) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:42 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:42) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:43 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:43) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:54 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:54) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:55 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:55) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:55 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:56 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:56) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:56 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:56) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:27:58 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:27:58) photos: extracted=3 written=0 errors=0
+2026-12-17 13:27:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:28:00 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:28:00) photos: extracted=3 written=0 errors=0
+2026-12-17 13:28:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:28:21 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:28:21) photos: extracted=3 written=0 errors=0
+2026-12-17 13:28:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:28:22 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:28:22) photos: extracted=3 written=0 errors=0
+2026-12-17 13:28:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:28:52 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:28:51) photos: extracted=3 written=0 errors=0
+2026-12-17 13:28:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:28:52 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:28:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:28:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:31:39 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:31:39) photos: extracted=3 written=0 errors=0
+2026-12-17 13:31:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:31:41 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:31:41) photos: extracted=3 written=0 errors=0
+2026-12-17 13:31:41 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:31 | INFO    | State saved (14484 bytes, updated_at=2026-12-17T13:32:31) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:34 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:34) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:35 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:35) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:43 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:43) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:44 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:44) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:44 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:44 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:44) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:44 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:46 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:46) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:46 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:50 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:50) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:32:52 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:32:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:32:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:05 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:05) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:06 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:06) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:06 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:07 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:07) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:08 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:08) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:09 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:09) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:09 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:20 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:20) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:25 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:25) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:26 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:28 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:28) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:29 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:29) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:30 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:30) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:35 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:35) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:37 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:37) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:37 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:49 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:52 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:52) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:33:58 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:33:58) photos: extracted=3 written=0 errors=0
+2026-12-17 13:33:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:00 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:34:00) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:45 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:34:45) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:45 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:49 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:34:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:51 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:34:51) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:53 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:34:53) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:34:54 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:34:54) photos: extracted=3 written=0 errors=0
+2026-12-17 13:34:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:03 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:35:03) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:18 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:35:18) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:18 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:25 | INFO    | State saved (14560 bytes, updated_at=2026-12-17T13:35:25) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:35 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:35:35) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:38 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:35:38) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:35:39 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:35:39) photos: extracted=3 written=0 errors=0
+2026-12-17 13:35:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:36:20 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:36:20) photos: extracted=3 written=0 errors=0
+2026-12-17 13:36:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:36:35 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:36:35) photos: extracted=3 written=0 errors=0
+2026-12-17 13:36:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:36:39 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:36:39) photos: extracted=3 written=0 errors=0
+2026-12-17 13:36:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:36:49 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:36:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:36:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:37:09 | INFO    | State saved (14638 bytes, updated_at=2026-12-17T13:37:09) photos: extracted=3 written=0 errors=0
+2026-12-17 13:37:09 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:37:31 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:37:31) photos: extracted=3 written=0 errors=0
+2026-12-17 13:37:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:20 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:20) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:22 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:22) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:23 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:23) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:23 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:26 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:26) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:27 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:27) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:29 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:29) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:38:30 | INFO    | State saved (14639 bytes, updated_at=2026-12-17T13:38:30) photos: extracted=3 written=0 errors=0
+2026-12-17 13:38:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:13 | INFO    | State saved (14640 bytes, updated_at=2026-12-17T13:40:13) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:13 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:14 | INFO    | State saved (14640 bytes, updated_at=2026-12-17T13:40:14) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:14 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:15 | INFO    | State saved (14640 bytes, updated_at=2026-12-17T13:40:15) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:15 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:16 | INFO    | State saved (14640 bytes, updated_at=2026-12-17T13:40:16) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:16 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:16 | INFO    | State saved (14640 bytes, updated_at=2026-12-17T13:40:16) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:16 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:17 | INFO    | State saved (14641 bytes, updated_at=2026-12-17T13:40:17) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:17 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:18 | INFO    | State saved (14641 bytes, updated_at=2026-12-17T13:40:18) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:18 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:19 | INFO    | State saved (14641 bytes, updated_at=2026-12-17T13:40:19) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:19 | INFO    | State saved (14641 bytes, updated_at=2026-12-17T13:40:19) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:40:22 | INFO    | State saved (14641 bytes, updated_at=2026-12-17T13:40:22) photos: extracted=3 written=0 errors=0
+2026-12-17 13:40:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:46:08 | INFO    | ============================================================
+2026-12-17 13:46:08 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.23)
+2026-12-17 13:46:08 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 13:46:08 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 13:46:08 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 13:46:08 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 13:46:08 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 13:46:08 | INFO    | ============================================================
+2026-12-17 13:46:08 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 13:46:08 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 13:46:09 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 13:46:09 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.23 HTTP/1.1" 200 -
+2026-12-17 13:46:09 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.23 HTTP/1.1" 200 -
+2026-12-17 13:46:10 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 13:46:10 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 13:46:24 | INFO    | State saved (14669 bytes, updated_at=2026-12-17T13:46:24) photos: extracted=3 written=0 errors=0
+2026-12-17 13:46:24 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:46:25 | INFO    | State saved (14669 bytes, updated_at=2026-12-17T13:46:25) photos: extracted=3 written=0 errors=0
+2026-12-17 13:46:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:34 | INFO    | State saved (14686 bytes, updated_at=2026-12-17T13:47:34) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:35 | INFO    | State saved (14686 bytes, updated_at=2026-12-17T13:47:35) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:36 | INFO    | State saved (14686 bytes, updated_at=2026-12-17T13:47:36) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:36 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:38 | INFO    | State saved (14686 bytes, updated_at=2026-12-17T13:47:38) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:39 | INFO    | State saved (14686 bytes, updated_at=2026-12-17T13:47:39) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 13:47:49 | INFO    | State saved (14687 bytes, updated_at=2026-12-17T13:47:49) photos: extracted=3 written=0 errors=0
+2026-12-17 13:47:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:06 | INFO    | ============================================================
+2026-12-17 14:27:06 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.24)
+2026-12-17 14:27:06 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 14:27:06 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 14:27:06 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 14:27:06 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 14:27:06 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 14:27:06 | INFO    | ============================================================
+2026-12-17 14:27:06 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 14:27:06 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 14:27:07 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 14:27:07 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.24 HTTP/1.1" 200 -
+2026-12-17 14:27:07 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.24 HTTP/1.1" 200 -
+2026-12-17 14:27:08 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 14:27:08 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:22 | INFO    | State saved (14687 bytes, updated_at=2026-12-17T14:27:22) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:25 | INFO    | State saved (14687 bytes, updated_at=2026-12-17T14:27:25) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:39 | INFO    | State saved (14687 bytes, updated_at=2026-12-17T14:27:39) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:40 | INFO    | State saved (14687 bytes, updated_at=2026-12-17T14:27:40) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:48 | INFO    | State saved (14591 bytes, updated_at=2026-12-17T14:27:48) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:51 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:27:51) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:53 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:27:53) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:56 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:27:56) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:56 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:57 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:27:57) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:27:59 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:27:59) photos: extracted=3 written=0 errors=0
+2026-12-17 14:27:59 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:00 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:00) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:02 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:02) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:10 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:10) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:10 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:11 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:11) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:11 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:13 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:13) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:13 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:50 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:50) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:28:52 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:28:52) photos: extracted=3 written=0 errors=0
+2026-12-17 14:28:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:29:17 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:29:16) photos: extracted=3 written=0 errors=0
+2026-12-17 14:29:17 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:29:19 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:29:19) photos: extracted=3 written=0 errors=0
+2026-12-17 14:29:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:29:20 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:29:20) photos: extracted=3 written=0 errors=0
+2026-12-17 14:29:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:29:21 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:29:21) photos: extracted=3 written=0 errors=0
+2026-12-17 14:29:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:29:23 | INFO    | State saved (14670 bytes, updated_at=2026-12-17T14:29:23) photos: extracted=3 written=0 errors=0
+2026-12-17 14:29:23 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:05 | INFO    | State saved (14699 bytes, updated_at=2026-12-17T14:30:05) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:08 | INFO    | State saved (14698 bytes, updated_at=2026-12-17T14:30:08) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:17 | INFO    | State saved (14697 bytes, updated_at=2026-12-17T14:30:17) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:17 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:25 | INFO    | State saved (14698 bytes, updated_at=2026-12-17T14:30:25) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:27 | INFO    | State saved (14699 bytes, updated_at=2026-12-17T14:30:27) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:30 | INFO    | State saved (14698 bytes, updated_at=2026-12-17T14:30:30) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:31 | INFO    | State saved (14697 bytes, updated_at=2026-12-17T14:30:31) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:34 | INFO    | State saved (14696 bytes, updated_at=2026-12-17T14:30:34) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:34 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:35 | INFO    | State saved (14695 bytes, updated_at=2026-12-17T14:30:35) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:36 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:36) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:36 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:39 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:39) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:55 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:55) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:55 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:57 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:57) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:58 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:58) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:30:58 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:30:58) photos: extracted=3 written=0 errors=0
+2026-12-17 14:30:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:20 | INFO    | State saved (14694 bytes, updated_at=2026-12-17T14:31:20) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:23 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:23) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:23 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:25 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:25) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:35 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:35) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:38 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:38) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:39 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:39) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:40 | INFO    | State saved (14770 bytes, updated_at=2026-12-17T14:31:40) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:48 | INFO    | State saved (14769 bytes, updated_at=2026-12-17T14:31:48) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:50 | INFO    | State saved (14768 bytes, updated_at=2026-12-17T14:31:50) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:31:54 | INFO    | State saved (14768 bytes, updated_at=2026-12-17T14:31:54) photos: extracted=3 written=0 errors=0
+2026-12-17 14:31:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:07 | INFO    | State saved (14767 bytes, updated_at=2026-12-17T14:32:07) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:07 | INFO    | State saved (14766 bytes, updated_at=2026-12-17T14:32:07) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:19 | INFO    | State saved (14766 bytes, updated_at=2026-12-17T14:32:19) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:36 | INFO    | State saved (14766 bytes, updated_at=2026-12-17T14:32:36) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:36 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:37 | INFO    | State saved (14766 bytes, updated_at=2026-12-17T14:32:37) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:37 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:43 | INFO    | State saved (14765 bytes, updated_at=2026-12-17T14:32:43) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:43 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:32:43) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:43 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:44 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:32:44) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:44 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:46 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:32:46) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:46 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:32:59 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:32:59) photos: extracted=3 written=0 errors=0
+2026-12-17 14:32:59 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:33:01 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:33:01) photos: extracted=3 written=0 errors=0
+2026-12-17 14:33:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:33:01 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:33:01) photos: extracted=3 written=0 errors=0
+2026-12-17 14:33:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:33:10 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:33:10) photos: extracted=3 written=0 errors=0
+2026-12-17 14:33:10 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:33:57 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:33:57) photos: extracted=3 written=0 errors=0
+2026-12-17 14:33:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:33:57 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:33:57) photos: extracted=3 written=0 errors=0
+2026-12-17 14:33:57 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:01 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:34:01) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:10 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:34:10) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:10 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:21 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:34:21) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:25 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:34:25) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:25 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:39 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:34:39) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:40 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:34:40) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:34:58 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:34:58) photos: extracted=3 written=0 errors=0
+2026-12-17 14:34:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:01 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:01) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:01 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:35:01) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:03 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:03) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:06 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:06) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:06 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:16 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:35:16) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:16 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:19 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:19) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:27 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:35:27) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:28 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:28) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:35:31 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:35:31) photos: extracted=3 written=0 errors=0
+2026-12-17 14:35:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:37:29 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:37:29) photos: extracted=3 written=0 errors=0
+2026-12-17 14:37:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:37:31 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:37:31) photos: extracted=3 written=0 errors=0
+2026-12-17 14:37:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:37:46 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T14:37:46) photos: extracted=3 written=0 errors=0
+2026-12-17 14:37:46 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:37:48 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T14:37:48) photos: extracted=3 written=0 errors=0
+2026-12-17 14:37:48 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:05 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:38:05) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:14 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T14:38:14) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:14 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:17 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T14:38:17) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:17 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:28 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:38:28) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:30 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:38:30) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:49 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:38:49) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:49 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:52 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:38:52) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:52 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:38:58 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:38:58) photos: extracted=3 written=0 errors=0
+2026-12-17 14:38:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:00 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:39:00) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:03 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:39:03) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:08 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:39:08) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:08 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:13 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T14:39:13) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:13 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:14 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:39:14) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:14 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:24 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:39:24) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:24 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:27 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:39:27) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:27 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:38 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:39:38) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:39:39 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:39:39) photos: extracted=3 written=0 errors=0
+2026-12-17 14:39:39 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:41:50 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:41:49) photos: extracted=3 written=0 errors=0
+2026-12-17 14:41:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:41:50 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:41:50) photos: extracted=3 written=0 errors=0
+2026-12-17 14:41:50 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:41:51 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:41:51) photos: extracted=3 written=0 errors=0
+2026-12-17 14:41:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:41:54 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T14:41:54) photos: extracted=3 written=0 errors=0
+2026-12-17 14:41:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:42:05 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:42:05) photos: extracted=3 written=0 errors=0
+2026-12-17 14:42:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:42:07 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T14:42:07) photos: extracted=3 written=0 errors=0
+2026-12-17 14:42:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:43:50 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 14:43:50 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.25 HTTP/1.1" 200 -
+2026-12-17 14:43:50 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.25 HTTP/1.1" 200 -
+2026-12-17 14:43:51 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 14:43:51 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 14:45:12 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:45:12) photos: extracted=3 written=0 errors=0
+2026-12-17 14:45:12 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:45:15 | INFO    | State saved (14764 bytes, updated_at=2026-12-17T14:45:15) photos: extracted=3 written=0 errors=0
+2026-12-17 14:45:15 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 14:50:14 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 14:50:14 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.26 HTTP/1.1" 200 -
+2026-12-17 14:50:14 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.26 HTTP/1.1" 200 -
+2026-12-17 14:50:15 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 14:50:15 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 15:14:26 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T15:14:25) photos: extracted=3 written=0 errors=0
+2026-12-17 15:14:26 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:14:28 | INFO    | State saved (14763 bytes, updated_at=2026-12-17T15:14:28) photos: extracted=3 written=0 errors=0
+2026-12-17 15:14:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:18:28 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T15:18:27) photos: extracted=3 written=0 errors=0
+2026-12-17 15:18:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:19:19 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T15:19:19) photos: extracted=3 written=0 errors=0
+2026-12-17 15:19:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:20:35 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T15:20:35) photos: extracted=3 written=0 errors=0
+2026-12-17 15:20:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:20:37 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T15:20:37) photos: extracted=3 written=0 errors=0
+2026-12-17 15:20:37 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:20:51 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T15:20:51) photos: extracted=3 written=0 errors=0
+2026-12-17 15:20:51 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:20:53 | INFO    | State saved (14762 bytes, updated_at=2026-12-17T15:20:53) photos: extracted=3 written=0 errors=0
+2026-12-17 15:20:53 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:21:19 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T15:21:19) photos: extracted=3 written=0 errors=0
+2026-12-17 15:21:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 15:21:21 | INFO    | State saved (14761 bytes, updated_at=2026-12-17T15:21:21) photos: extracted=3 written=0 errors=0
+2026-12-17 15:21:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:06:11 | INFO    | ============================================================
+2026-12-17 16:06:11 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.27)
+2026-12-17 16:06:11 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-17 16:06:11 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-17 16:06:11 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-17 16:06:11 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-17 16:06:11 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-17 16:06:11 | INFO    | ============================================================
+2026-12-17 16:06:11 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-17 16:06:11 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-17 16:06:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-17 16:06:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.27 HTTP/1.1" 200 -
+2026-12-17 16:06:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.27 HTTP/1.1" 200 -
+2026-12-17 16:06:12 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-17 16:06:12 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-17 16:06:20 | INFO    | State saved (14800 bytes, updated_at=2026-12-17T16:06:20) photos: extracted=3 written=0 errors=0
+2026-12-17 16:06:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:06:22 | INFO    | State saved (14800 bytes, updated_at=2026-12-17T16:06:22) photos: extracted=3 written=0 errors=0
+2026-12-17 16:06:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:13:54 | INFO    | State saved (14799 bytes, updated_at=2026-12-17T16:13:54) photos: extracted=3 written=0 errors=0
+2026-12-17 16:13:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:19:14 | INFO    | State saved (14798 bytes, updated_at=2026-12-17T16:19:14) photos: extracted=3 written=0 errors=0
+2026-12-17 16:19:14 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:19:29 | INFO    | State saved (14797 bytes, updated_at=2026-12-17T16:19:29) photos: extracted=3 written=0 errors=0
+2026-12-17 16:19:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:19:38 | INFO    | State saved (14797 bytes, updated_at=2026-12-17T16:19:38) photos: extracted=3 written=0 errors=0
+2026-12-17 16:19:38 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:19:54 | INFO    | State saved (14797 bytes, updated_at=2026-12-17T16:19:54) photos: extracted=3 written=0 errors=0
+2026-12-17 16:19:54 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:00 | INFO    | State saved (14775 bytes, updated_at=2026-12-17T16:20:00) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:01 | INFO    | State saved (14778 bytes, updated_at=2026-12-17T16:20:01) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:01 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:04 | INFO    | State saved (14778 bytes, updated_at=2026-12-17T16:20:04) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:04 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:05 | INFO    | State saved (14783 bytes, updated_at=2026-12-17T16:20:05) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:05 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:07 | INFO    | State saved (14789 bytes, updated_at=2026-12-17T16:20:07) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:07 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:15 | INFO    | State saved (14789 bytes, updated_at=2026-12-17T16:20:15) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:15 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:18 | INFO    | State saved (14788 bytes, updated_at=2026-12-17T16:20:18) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:18 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:18 | INFO    | State saved (14788 bytes, updated_at=2026-12-17T16:20:18) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:18 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:19 | INFO    | State saved (14788 bytes, updated_at=2026-12-17T16:20:19) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:19 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:20 | INFO    | State saved (14787 bytes, updated_at=2026-12-17T16:20:20) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:20 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:21 | INFO    | State saved (14790 bytes, updated_at=2026-12-17T16:20:21) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:21 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:22 | INFO    | State saved (14790 bytes, updated_at=2026-12-17T16:20:22) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:22 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:24 | INFO    | State saved (14794 bytes, updated_at=2026-12-17T16:20:24) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:24 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:29 | INFO    | State saved (14803 bytes, updated_at=2026-12-17T16:20:29) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:29 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:30 | INFO    | State saved (14803 bytes, updated_at=2026-12-17T16:20:30) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:30 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:31 | INFO    | State saved (14805 bytes, updated_at=2026-12-17T16:20:31) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:31 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:32 | INFO    | State saved (14807 bytes, updated_at=2026-12-17T16:20:32) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:32 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:33 | INFO    | State saved (14809 bytes, updated_at=2026-12-17T16:20:33) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:33 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:35 | INFO    | State saved (14815 bytes, updated_at=2026-12-17T16:20:35) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:35 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:37 | INFO    | State saved (14820 bytes, updated_at=2026-12-17T16:20:37) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:37 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:40 | INFO    | State saved (14826 bytes, updated_at=2026-12-17T16:20:40) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:40 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:42 | INFO    | State saved (14826 bytes, updated_at=2026-12-17T16:20:42) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:42 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:20:58 | INFO    | State saved (14827 bytes, updated_at=2026-12-17T16:20:58) photos: extracted=3 written=0 errors=0
+2026-12-17 16:20:58 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:21:00 | INFO    | State saved (14828 bytes, updated_at=2026-12-17T16:21:00) photos: extracted=3 written=0 errors=0
+2026-12-17 16:21:00 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:21:02 | INFO    | State saved (14868 bytes, updated_at=2026-12-17T16:21:02) photos: extracted=3 written=0 errors=0
+2026-12-17 16:21:02 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:21:03 | INFO    | State saved (14868 bytes, updated_at=2026-12-17T16:21:03) photos: extracted=3 written=0 errors=0
+2026-12-17 16:21:03 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-17 16:21:28 | INFO    | State saved (14869 bytes, updated_at=2026-12-17T16:21:28) photos: extracted=3 written=0 errors=0
+2026-12-17 16:21:28 | INFO    | HTTP 127.0.0.1 - "POST /api/state HTTP/1.1" 200 -
+2026-12-18 11:50:10 | INFO    | ============================================================
+2026-12-18 11:50:10 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.29)
+2026-12-18 11:50:10 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-18 11:50:10 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-18 11:50:10 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-18 11:50:10 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-18 11:50:10 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-18 11:50:10 | INFO    | ============================================================
+2026-12-18 11:50:10 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-18 11:50:10 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.29 HTTP/1.1" 200 -
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.29 HTTP/1.1" 200 -
+2026-12-18 11:50:12 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - code 404, message Not Found
+2026-12-18 11:50:12 | INFO    | HTTP 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+2026-12-18 12:10:03 | INFO    | ============================================================
+2026-12-18 12:10:03 | INFO    | Dev Gurukul Report Card Generator starting... (version 3.0.29)
+2026-12-18 12:10:03 | INFO    | Base dir : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional
+2026-12-18 12:10:03 | INFO    | DB file  : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\dev_gurukul_report_cards.db
+2026-12-18 12:10:03 | INFO    | Photo dir: F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\photos
+2026-12-18 12:10:03 | INFO    | Vendor   : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\ui\vendor
+2026-12-18 12:10:03 | INFO    | Log file : F:\result app\DevGurukul_safe_2026-12-15\DevGurukul_ReportCard_PC_Professional\logs\app.log
+2026-12-18 12:10:03 | INFO    | ============================================================
+2026-12-18 12:10:03 | INFO    | Startup DB check: integrity=ok wal=wal state_present=True size=32768 bytes
+2026-12-18 12:10:04 | INFO    | Server listening at http://127.0.0.1:8765/
+2026-12-18 12:10:05 | INFO    | HTTP 127.0.0.1 - "GET / HTTP/1.1" 200 -
+2026-12-18 12:10:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/css/app.css?v=3.0.29 HTTP/1.1" 200 -
+2026-12-18 12:10:05 | INFO    | HTTP 127.0.0.1 - "GET /assets/js/app.js?v=3.0.29 HTTP/1.1" 200 -
+2026-12-18 12:10:05 | INFO    | Photos injected on load: injected=3 missing=0 errors=0
+2026-12-18 12:10:05 | INFO    | HTTP 127.0.0.1 - "GET /api/state HTTP/1.1" 200 -

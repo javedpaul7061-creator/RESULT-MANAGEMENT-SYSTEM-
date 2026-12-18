@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+*.log.*
+
+# Runtime data: keep backups outside source control.
+*.db
+*.db-wal
+*.db-shm
+backups/
+photos/
+logs/

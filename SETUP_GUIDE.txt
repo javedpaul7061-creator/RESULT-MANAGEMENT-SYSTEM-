@@ -1,0 +1,39 @@
+================================================================
+  DEV GURUKUL — REPORT CARD GENERATOR (PROFESSIONAL EDITION)
+================================================================
+
+PEHLI BAAR SHURU KARNE KE LIYE
+
+1. Python 3.9 ya usse naya version install karein.
+   Install karte waqt "Add Python to PATH" select karein.
+2. Is folder mein run_app.bat par double-click karein.
+3. Browser khulne tak console window khuli rehne dein.
+
+Roz app chalane ke liye sirf run_app.bat par double-click karein.
+
+APP AUR DATA
+
+- App isi PC par http://127.0.0.1:8765/ par khulta hai.
+- Health aur backup dashboard: http://127.0.0.1:8765/health
+- Student data: dev_gurukul_report_cards.db
+- Photos: photos folder
+- Automatic aur manual backups: backups folder
+- Is professional copy ka data original source folder se alag hai.
+
+PORT 8765 BUSY HO TO
+
+PowerShell khol kar is folder mein yeh command chalayein:
+  python app.py --port 8766
+Phir browser mein http://127.0.0.1:8766/ kholein.
+
+BACKUP
+
+App chalne ke dauran Health dashboard se database snapshot banaya ya
+restore kiya ja sakta hai. Pura folder dusri drive par copy karne se
+pehle app band kar dein. Important records ka alag export bhi rakhein.
+
+PRINT / PDF
+
+Print dialog mein Color, Background graphics: On, Paper: A4, aur Margins: None chunein.
+2-per-Page layout ke liye Orientation: Landscape rakhein.
+================================================================

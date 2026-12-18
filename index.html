@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Card Generator Pro — Dev Gurukul</title>
+  <script src="/vendor/tailwindcss.js"></script>
+  <script src="/vendor/xlsx.full.min.js"></script>
+  <script src="/vendor/qrcode.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/app.css?v=3.0.29" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl border border-slate-700"></div>
+
+  <!-- Confirm Clear Data Modal (in-page, never window.confirm) -->
+  <div id="clearModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-3">
+      <h3 class="text-base font-bold text-slate-900">🗑️ Clear All Student Data?</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">Isse active exam ke sabhi students ke naam, marks aur photos delete ho jayenge (School settings, logos aur subjects safe rahenge). Pehle <strong>Save Backup</strong> kar lena better hai.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnCancelClear" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">Cancel</button>
+        <button id="btnConfirmClear" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Yes, Clear Students</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="no-print bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-xl">🎓</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Report Card Generator Pro</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-2 py-0.5 rounded-full">Pro Edition</span>
+          </div>
+          <div id="headerSubtitle" class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-300">
+            <span>Session:</span>
+            <select id="headerSessionSelect" aria-label="Active academic session" class="max-w-36 rounded-md border border-white/25 bg-white/10 px-2 py-1 text-xs font-semibold text-white outline-none focus:border-amber-300">
+              <option value="">No session</option>
+            </select>
+            <span aria-hidden="true" class="text-slate-500">•</span>
+            <span id="headerExamContext">No Exam</span>
+            <button id="btnHeaderManageSessions" type="button" class="ml-1 rounded-md border border-white/20 bg-white/10 px-2 py-1 text-[10px] font-semibold text-white hover:bg-white/20">Manage Sessions</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnToggleSidebar" type="button" class="mobile-sidebar-toggle" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
+          <span aria-hidden="true">☰</span><span>Menu</span>
+        </button>
+        <button id="btnUndo" type="button" disabled class="bg-white/10 hover:bg-white/20 disabled:opacity-40 text-white border border-white/20 font-semibold text-xs sm:text-sm px-2.5 py-2 rounded-lg transition cursor-pointer" title="Undo last change">
+          ↩ Undo
+        </button>
+        <button id="btnToggleLockHeader" type="button" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-2.5 py-2 rounded-lg transition cursor-pointer">
+          🔓 Unlocked
+        </button>
+        <button id="btnExportClassExcel" type="button" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 font-semibold text-xs sm:text-sm px-3 py-2 rounded-lg transition cursor-pointer">
+          📊 Export Result Excel
+        </button>
+        <button id="btnQuickPrint" type="button" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition cursor-pointer">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+  </header>
+
+  <div class="app-layout">
+    <aside id="appSidebar" class="app-sidebar no-print" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <span class="sidebar-eyebrow">DEV GURUKUL</span>
+        <h2>Workspace</h2>
+        <p>Report card management</p>
+      </div>
+      <nav class="sidebar-nav" role="tablist" aria-label="Application sections">
+        <button id="nav-exams" data-tab="exams" type="button" role="tab" aria-controls="tab-exams" aria-selected="false" class="tab-btn sidebar-item">
+          <span class="sidebar-icon" aria-hidden="true">📋</span><span>Tests &amp; Workspace</span>
+        </button>
+        <button id="nav-preview" data-tab="preview" type="button" role="tab" aria-controls="tab-preview" aria-selected="true" class="tab-btn sidebar-item is-active">
+          <span class="sidebar-icon" aria-hidden="true">📄</span><span>Report Cards &amp; Print</span>
+        </button>
+        <button id="nav-students" data-tab="students" type="button" role="tab" aria-controls="tab-students" aria-selected="false" class="tab-btn sidebar-item">
+          <span class="sidebar-icon" aria-hidden="true">👨‍🎓</span><span>Student Master &amp; Marks</span>
+        </button>
+        <button id="nav-reports" data-tab="reports" type="button" role="tab" aria-controls="tab-reports" aria-selected="false" class="tab-btn sidebar-item">
+          <span class="sidebar-icon" aria-hidden="true">📊</span><span>Office Reports &amp; History</span>
+        </button>
+        <button id="nav-settings" data-tab="settings" type="button" role="tab" aria-controls="tab-settings" aria-selected="false" class="tab-btn sidebar-item">
+          <span class="sidebar-icon" aria-hidden="true">⚙️</span><span>Design &amp; Branding</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-dot"></span>
+        <span>Dev Gurukul PC Edition</span>
+      </div>
+    </aside>
+    <button id="sidebarBackdrop" type="button" class="sidebar-backdrop no-print" aria-label="Close navigation menu" tabindex="-1"></button>
+    <main id="appMain" class="app-main flex-1 w-full px-3 sm:px-5 py-4">
+
+    <!-- Class Analytics Strip -->
+    <section id="kpiStrip" class="no-print grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
+      <div class="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-indigo-600 p-4 shadow-sm hover:shadow-md transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Students</span>
+          <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center text-sm">👨‍🎓</span>
+        </div>
+        <div id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emerald-500 p-4 shadow-sm hover:shadow-md transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Pass / Comp / Fail</span>
+          <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm">✅</span>
+        </div>
+        <div id="kpiPassRate" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-1.5">0%</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-violet-500 p-4 shadow-sm hover:shadow-md transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Class Average</span>
+          <span class="w-7 h-7 rounded-lg bg-violet-50 text-violet-700 flex items-center justify-center text-sm">📊</span>
+        </div>
+        <div id="kpiAvg" class="text-2xl font-extrabold text-indigo-700 mt-1">0%</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-amber-500 p-4 shadow-sm hover:shadow-md transition-all">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Class Topper</span>
+          <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center text-sm">🏆</span>
+        </div>
+        <div id="kpiTopper" class="text-sm font-bold text-amber-700 mt-2 truncate">—</div>
+      </div>
+    </section>
+
+    <!-- Pre-Flight Typo & Error Check Banner -->
+    <section id="preflightBanner" class="no-print hidden rounded-xl border p-3.5 mb-4 shadow-sm"></section>
+
+    <!-- Subject-Wise Analytics Panel -->
+    <section id="subjectAnalyticsPanel" class="no-print bg-white rounded-xl border border-slate-200 shadow-sm p-4 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold text-slate-900">📈 Subject-Wise Class Analytics</h2>
+        <span class="text-xs text-slate-500">Average %, Highest Score &amp; Pass/Fail count</span>
+      </div>
+      <div id="subjectAnalyticsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 1: PREVIEW & PRINT -->
+    <section id="tab-preview" class="tab-panel" role="tabpanel" aria-labelledby="nav-preview" tabindex="0">
+      <div class="no-print bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="previewExamSelect" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Active Exam</label>
+            <select id="previewExamSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label for="previewFormatSelect" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Report Format</label>
+            <select id="previewFormatSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="standard">Standard (Single / PT+Exam)</option>
+              <option value="cbse_term1_term2">CBSE Term 1 + Term 2 (Class 9th)</option>
+              <option value="cbse_annual_split">CBSE Annual Theory/Prac (Class 11th)</option>
+            </select>
+          </div>
+          <div>
+            <label for="previewStudentFilter" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Filter Student</label>
+            <select id="previewStudentFilter" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label for="previewStatusFilter" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Smart Print Filter</label>
+            <select id="previewStatusFilter" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="PASS">Only PASS</option>
+              <option value="COMPARTMENT">Only COMPARTMENT</option>
+              <option value="FAIL">Only FAIL</option>
+              <option value="TOP5">Top 5 Rankers</option>
+            </select>
+          </div>
+          <div>
+            <label for="previewStreamFilter" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Stream Filter</label>
+            <select id="previewStreamFilter" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="ALL">All Streams</option>
+              <option value="Science (Non-Medical)">Science (Non-Medical)</option>
+              <option value="Science (Medical)">Science (Medical)</option>
+              <option value="Commerce">Commerce</option>
+              <option value="Arts / Humanities">Arts / Humanities</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div>
+            <label for="previewThemeSelect" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Card Theme</label>
+            <select id="previewThemeSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="studio">Modern Studio (Professional)</option>
+              <option value="devgurukul">Dev Gurukul Official (Progress Report)</option>
+              <option value="modern">Modern Royal (Luxury Navy)</option>
+              <option value="swiss">Swiss Executive (Ultra-Modern White)</option>
+              <option value="classic">Classic Formal (CBSE)</option>
+              <option value="minimal">Minimalist (B&amp;W Print)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 px-3 py-2 rounded-lg cursor-pointer" title="Prints two cards on one A4 landscape sheet. If the print preview stays portrait, select Landscape in the print dialog.">
+              <input id="chkDualLayoutQuick" type="checkbox" class="rounded border-slate-300" />
+              <span>2-per-Page</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-indigo-900 bg-indigo-50 border border-indigo-200 px-3 py-2 rounded-lg cursor-pointer" title="Show or hide the subject average percentage column">
+              <input id="chkClassAvgQuick" data-toggle="show_class_avg" type="checkbox" class="rounded border-indigo-300" aria-label="Show or hide average percentage column" />
+              <span>Avg % Column</span>
+            </label>
+            <span id="printPageCounterBadge" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg">2 Students → 2 Sheets</span>
+            <button id="btnPrintCards" type="button" class="bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer shadow-sm">
+              🖨️ Print / PDF
+            </button>
+          </div>
+        </div>
+        <p class="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">Print ko preview jaisa rakhne ke liye dialog mein <strong>Color</strong>, <strong>Background graphics: On</strong>, <strong>A4</strong>, aur <strong>Margins: None</strong> chunein.</p>
+      </div>
+
+      <div id="cardsContainer"></div>
+    </section>
+
+    <!-- TAB 2: STUDENTS & EXCEL UPLOAD -->
+    <section id="tab-students" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="nav-students" tabindex="0">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="text-xs sm:text-sm font-extrabold">👨‍🎓 Student Master &amp; Marks Categories</div>
+        <div id="studentsCatPills" class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button type="button" data-scat="all" class="scat-pill bg-white text-slate-900 px-3 py-1 rounded-full cursor-pointer">✨ All</button>
+          <button type="button" data-scat="uploads" class="scat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">📥 Excel &amp; Master Upload</button>
+          <button type="button" data-scat="manual" class="scat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">➕ Add / Edit Student</button>
+          <button type="button" data-scat="quickgrid" class="scat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">⚡ Quick Marks Grid</button>
+          <button type="button" data-scat="masterdb" class="scat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">👥 Student Master DB</button>
+          <button type="button" data-scat="savedlist" class="scat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">📋 Saved Students</button>
+        </div>
+      </div>
+      <!-- 👥 Dedicated Searchable & Editable ERP Student Master Database -->
+      <div data-stu-cat="masterdb" class="bg-white rounded-xl shadow-sm border border-indigo-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">👥 ERP Student Master Database (<span id="masterDbCount">0</span> Students)</h2>
+            <p class="text-xs text-slate-500">Yahan se kisi bhi student ki profile, Stream, Roll No ya Active/Left (TC) status directly edit karein — sabhi future Test Templates &amp; Admit Cards mein automatically update hoga.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="masterDbClassFilter" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-semibold">
+              <option value="ALL">All Classes</option>
+            </select>
+            <select id="masterDbStatusFilter" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-semibold">
+              <option value="ALL">All Status</option>
+              <option value="Active">Active Only</option>
+              <option value="Left">Left / TC Only</option>
+            </select>
+            <input id="masterDbSearch" type="text" placeholder="🔍 Search Name, Roll, UID, Father..." class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs w-48 sm:w-56" />
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-72 border border-slate-200 rounded-lg">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 sticky top-0">
+              <tr>
+                <th class="px-2.5 py-2 font-bold">Unique ID</th>
+                <th class="px-2.5 py-2 font-bold">Roll</th>
+                <th class="px-2.5 py-2 font-bold">Student Name</th>
+                <th class="px-2.5 py-2 font-bold">Father's Name</th>
+                <th class="px-2.5 py-2 font-bold">Class &amp; Sec</th>
+                <th class="px-2.5 py-2 font-bold">Stream</th>
+                <th class="px-2.5 py-2 font-bold">Status</th>
+                <th class="px-2.5 py-2 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="masterDbTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-stu-cat="uploads" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">📁 Excel / CSV Result Upload</h2>
+              <p class="text-xs text-slate-500">Single-exam ya Multi-Term dono formats support karta hai.</p>
+            </div>
+            <button id="btnDownloadTemplate" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg cursor-pointer shadow-sm">
+              📥 Download Excel Template
+            </button>
+          </div>
+          <div id="expectedColsBox" class="text-xs bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-lg p-2.5 mb-2.5 break-words"></div>
+          <label class="flex items-start gap-2 bg-emerald-50/80 border border-emerald-200 rounded-lg px-3 py-2 mb-3 cursor-pointer">
+            <input id="chkSmartExcelAutoDetect" type="checkbox" checked class="mt-0.5 accent-emerald-600 cursor-pointer" />
+            <span class="text-xs text-emerald-950 leading-snug">
+              <strong class="font-bold">🧠 Smart Auto-Detect (Messy / Ulta-Seedha Excel)</strong> — Koi bhi Excel upload karein: title rows, blank rows, short names (<code>Eng</code>, <code>Maths</code>, <code>F.Name</code>, <code>R.No</code>), ya <code>15/20</code> marks khud samajh kar preview dikhayega.
+            </span>
+          </label>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="fileUploadInput" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer" />
+            <span id="uploadStatus" class="text-xs font-medium text-slate-600"></span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">👥 Student Master Details Upload</h2>
+                <p class="text-xs text-slate-500">Sirf student profile (Name, Father, DOB, Unique ID, Admission No) upload/update karein — purane marks safe rahenge.</p>
+              </div>
+              <button id="btnDownloadDetailsTemplate" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">
+                📥 Details Template
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="studentDetailsUploadInput" type="file" accept=".xlsx,.xls,.csv" class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-700 file:text-white hover:file:bg-indigo-800 cursor-pointer" />
+              <span id="detailsUploadStatus" class="text-xs font-medium text-slate-600"></span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+            <h2 class="text-base font-bold text-slate-900 mb-1">📸 Bulk Student Photos (Auto-Match)</h2>
+            <p class="text-xs text-slate-500 mb-3">Multiple photos select karein — filename Roll No (<code>101.jpg</code>), Unique ID (<code>DG-UID-1001.jpg</code>) ya Admission No se match hokar WebP mein compress ho jayega.</p>
+            <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-white hover:file:bg-slate-700 cursor-pointer" />
+            <div id="bulkPhotoStatus" class="text-xs font-medium text-slate-600 mt-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Student Entry Form -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 id="studentFormTitle" class="text-base font-bold text-slate-900">➕ Add / Edit Student Manually</h2>
+          <button id="btnClearStudentForm" type="button" class="text-xs text-slate-600 hover:text-slate-900 underline cursor-pointer">Reset Form</button>
+        </div>
+
+        <form id="studentForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Roll No *</label>
+              <input id="fRoll" type="text" required placeholder="e.g. 101" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Student Name *</label>
+              <input id="fName" type="text" required placeholder="e.g. Aarav Sharma" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Father's Name</label>
+              <input id="fFather" type="text" placeholder="Father's Name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mother's Name</label>
+              <input id="fMother" type="text" placeholder="Mother's Name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Class</label>
+                <input id="fClass" type="text" placeholder="10th" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Section</label>
+                <input id="fSection" type="text" placeholder="A" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">D.O.B.</label>
+              <input id="fDob" type="text" placeholder="DD-MM-YYYY" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Admission No.</label>
+              <input id="fAdm" type="text" placeholder="DG-2021-101" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Unique Student ID <span class="text-[10px] font-normal text-indigo-600">(Auto if blank)</span></label>
+              <div class="flex gap-1.5">
+                <input id="fUniqueId" type="text" placeholder="DG-UID-1001" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-mono" />
+                <button id="btnAutoUniqueId" type="button" title="Auto-generate Unique ID" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-lg text-xs font-bold cursor-pointer">⚡</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Attendance</label>
+              <input id="fAttend" type="text" placeholder="188/200 (94%)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Stream (Recorded for This Test)</label>
+              <input id="fStream" list="streamPresetsList" type="text" placeholder="e.g. Commerce / Science / Arts" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <datalist id="streamPresetsList">
+                <option value="General"></option>
+                <option value="Science (Non-Medical)"></option>
+                <option value="Science (Medical)"></option>
+                <option value="Commerce"></option>
+                <option value="Arts / Humanities"></option>
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Student Status</label>
+              <select id="fStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="Active">✅ Active Student</option>
+                <option value="Left">🚪 Left / TC Issued</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Remarks (Leave blank for Auto Remark — or click a quick chip below)</label>
+              <input id="fRemarks" type="text" placeholder="Auto-generated if left blank" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <div id="quickRemarksChips" class="flex flex-wrap gap-1.5 mt-1.5">
+                <button type="button" data-remark="Excellent performance! Keep up the great work." class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full cursor-pointer">🌟 Excellent performance</button>
+                <button type="button" data-remark="Very good progress. Consistent effort shown." class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-2 py-0.5 rounded-full cursor-pointer">👍 Very good progress</button>
+                <button type="button" data-remark="Good effort, can achieve higher with regular practice." class="text-[11px] bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full cursor-pointer">📘 Needs regular practice</button>
+                <button type="button" data-remark="Needs more focus and extra attention in weak subjects." class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full cursor-pointer">⚠️ Needs extra focus</button>
+                <button type="button" data-remark="Well-disciplined, polite, and punctual student." class="text-[11px] bg-violet-50 hover:bg-violet-100 text-violet-800 border border-violet-200 px-2 py-0.5 rounded-full cursor-pointer">🏅 Disciplined &amp; punctual</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 border-t border-slate-200 pt-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Health &amp; Physical Ed. (T1 / Annual)</label>
+              <div class="flex gap-1.5">
+                <select id="fCoHealth" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                </select>
+                <select id="fCoHealthT2" title="Term 2 Health Grade" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">T2: A</option><option value="B">T2: B</option><option value="C">T2: C</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Discipline A–C (T1 / T2)</label>
+              <div class="flex gap-1.5">
+                <select id="fCoDiscipline" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                </select>
+                <select id="fCoDisciplineT2" title="Term 2 Discipline Grade" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">T2: A</option><option value="B">T2: B</option><option value="C">T2: C</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">5-Point Discipline A–E (T1 / T2)</label>
+              <div class="flex gap-1.5">
+                <select id="fDisc5T1" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+                </select>
+                <select id="fDisc5T2" title="Term 2 5-Point Discipline" class="w-full border border-slate-300 rounded-lg px-2 py-2 text-sm bg-white">
+                  <option value="A">T2: A</option><option value="B">T2: B</option><option value="C">T2: C</option><option value="D">T2: D</option><option value="E">T2: E</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Individual Student Photo (Optional)</label>
+              <div class="flex items-center gap-2">
+                <input id="fStudentPhoto" type="file" accept="image/*" class="text-xs flex-1" />
+                <button id="btnClearIndividualPhoto" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="cbseAddlGradesBox" class="bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 space-y-1.5">
+            <label class="block text-xs font-semibold text-indigo-900">CBSE Grade-Only Additional Subjects (Term 1 &amp; Term 2, e.g. Sanskrit:A:A, Computer:A:A)</label>
+            <input id="fCbseAddlGrades" type="text" placeholder="Sanskrit:A:A, Computer:A:A" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white" />
+          </div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <h3 id="marksSectionLabel" class="text-xs font-bold text-slate-700 uppercase mb-1">Subject Marks (Number ya "AB" for Absent)</h3>
+            <div id="subjectMarksInputs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-2"></div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <div class="mb-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-amber-900">Student-specific Additional Subject (Optional)</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">Har student ka subject alag ho sakta hai, jaise Computer ya Sanskrit. Naam aur marks isi student ke report card mein aayenge.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Additional Subject Name</label>
+              <input id="fAddlName" type="text" placeholder="e.g. Computer Applications" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Additional Max Marks</label>
+              <input id="fAddlMax" type="number" min="1" value="100" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Additional Obtained Marks</label>
+              <input id="fAddlObt" type="text" placeholder="e.g. 95 or AB" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg cursor-pointer shadow-sm">
+              💾 Save Student &amp; Marks
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Quick Marks Entry Grid (Google Sheets Style) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">⚡ Quick Marks Entry Grid (Fast Typing)</h2>
+            <p class="text-xs text-slate-500">Seedha kisi bhi cell mein marks (ya "AB") type karein — apne aap save aur recalculate ho jayega.</p>
+          </div>
+          <span id="quickGridLockNote" class="hidden text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-full">🔒 Exam Locked</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead id="quickGridHead"></thead>
+            <tbody id="quickGridBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Saved Students List -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-bold text-slate-900">📋 Saved Students in Active Exam</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnAutoFillAllRemarks" type="button" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+              ✨ Auto-Fill Smart Remarks
+            </button>
+            <button id="btnOpenClearStudents" type="button" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+              🗑️ Clear All Students
+            </button>
+            <input id="studentSearchInput" type="text" placeholder="Search roll or name..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-44" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                <th class="p-2.5 border-b">Rank</th>
+                <th class="p-2.5 border-b">Roll</th>
+                <th class="p-2.5 border-b">Name</th>
+                <th class="p-2.5 border-b">Total</th>
+                <th class="p-2.5 border-b">% / Grade</th>
+                <th class="p-2.5 border-b">Status</th>
+                <th class="p-2.5 border-b text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+        <!-- TAB 3: EXAMS & TESTS HUB (DEVELOPER-GRADE WORKFLOW) -->
+    <section id="tab-exams" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="nav-exams" tabindex="0">
+      <!-- Category Switcher for Tests & Workspace -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="text-xs sm:text-sm font-extrabold">📋 Tests &amp; Exams Category View</div>
+        <div id="examsCatPills" class="flex flex-wrap gap-1.5 text-xs font-bold">
+          <button type="button" data-ecat="all" class="ecat-pill bg-white text-slate-900 px-3 py-1 rounded-full cursor-pointer">✨ All</button>
+          <button type="button" data-ecat="create" class="ecat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">➕ Create Test</button>
+          <button type="button" data-ecat="workspace" class="ecat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">📂 Open Workspace</button>
+          <button type="button" data-ecat="directory" class="ecat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">📅 All Tests List</button>
+          <button type="button" data-ecat="sessions" class="ecat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1 rounded-full cursor-pointer">🚀 Sessions &amp; Promote</button>
+        </div>
+      </div>
+
+      <!-- 1. VISUAL TEST / EXAM GENERATOR -->
+      <div data-exam-cat="create" class="bg-white rounded-xl shadow-sm border border-indigo-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">✨ 1. Generate New Test / Exam</h2>
+            <p class="text-xs text-slate-500">Test No., Date, Objective/Subjective aur har subject ke marks set karein — generate hote hi Test Workspace khul jayega.</p>
+          </div>
+          <span id="builderTotalBadge" class="text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-full">3 Subjects • Total 300 Marks</span>
+        </div>
+        <form id="examForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Test Name / No. *</label>
+              <input id="exName" type="text" required placeholder="e.g. TEST - 5 ya HALF YEARLY" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Test Date *</label>
+              <input id="exDate" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Class(es) * <span class="font-normal text-slate-400">(comma se multiple)</span></label>
+              <input id="exClass" type="text" required placeholder="e.g. 11th-A, 11th-B, 12th-A" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Default Section (Optional)</label>
+              <input id="exSection" type="text" placeholder="e.g. A (ya blank chhodein)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-50 border border-slate-200 rounded-lg p-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Paper Mode</label>
+              <select id="exType" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs sm:text-sm bg-white font-semibold">
+                <option value="Objective">Objective</option>
+                <option value="Subjective">Subjective</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Exam Pattern</label>
+              <select id="exPattern" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs sm:text-sm bg-white font-semibold">
+                <option value="JEE Main">JEE Main</option>
+                <option value="NEET">NEET</option>
+                <option value="JEE Advanced">JEE Advanced</option>
+                <option value="Olympiad">Olympiad</option>
+                <option value="School Board">School / Board</option>
+                <option value="Other">Other (Manual)</option>
+              </select>
+              <div id="exPatternCustomWrap" class="hidden mt-1.5">
+                <input id="exPatternCustom" type="text" placeholder="Manual Pattern likhein (e.g. CUET, NDA, Foundation)" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Theory / Practical Display</label>
+              <select id="exFormat" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs sm:text-sm bg-white font-semibold">
+                <option value="standard">Merged Total (Single Marks)</option>
+                <option value="cbse_annual_split">Separate Theory + Practical</option>
+                <option value="cbse_term1_term2">CBSE Term 1 + Term 2</option>
+                <option value="manual">Manual (Custom)</option>
+              </select>
+              <div id="exFormatCustomWrap" class="hidden mt-1.5 space-y-1">
+                <input id="exFormatCustom" type="text" placeholder="Manual Display likhein (e.g. Written + Oral / Theory + Viva)" class="w-full border border-indigo-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+                <label class="flex items-center gap-1.5 text-[11px] font-semibold text-indigo-900 cursor-pointer">
+                  <input id="exFormatManualSplit" type="checkbox" class="accent-indigo-600 cursor-pointer" />
+                  <span>2-Part Split (Theory + Practical alag columns)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Row-by-Row Subject & Marks Builder -->
+          <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-indigo-950">📚 Subjects &amp; Max Marks Set Karein (Har subject ki alag row):</div>
+              <div class="flex flex-wrap gap-1" id="quickSubjectChips">
+                <button type="button" data-quick-subj="Physics" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Physics</button>
+                <button type="button" data-quick-subj="Chemistry" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Chemistry</button>
+                <button type="button" data-quick-subj="Mathematics" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Maths</button>
+                <button type="button" data-quick-subj="Biology" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Biology</button>
+                <button type="button" data-quick-subj="English" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ English</button>
+                <button type="button" data-quick-subj="Science" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Science</button>
+                <button type="button" data-quick-subj="Social Science" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ SST</button>
+                <button type="button" data-quick-subj="Hindi" class="text-[11px] bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold px-2 py-0.5 rounded-md cursor-pointer">+ Hindi</button>
+              </div>
+            </div>
+            <div id="exSubjectsRowsWrap" class="space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="btnAddBuilderSubjRow" type="button" class="text-xs bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-bold px-3 py-1.5 rounded-lg cursor-pointer">+ Add Custom Subject</button>
+              <button type="submit" class="bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-bold px-5 py-2 rounded-lg cursor-pointer shadow-sm">✨ Generate Test(s) &amp; Open Workspace</button>
+            </div>
+            <textarea id="exSubjectsBlueprint" class="hidden">Physics:100, Chemistry:100, Mathematics:100</textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. ALL-IN-ONE OPEN TEST WORKSPACE (TEMPLATE -> UPLOAD -> SAVE -> VIEW RESULT) -->
+      <div id="activeTestWorkspace" data-exam-cat="workspace" class="bg-white rounded-xl shadow-md border-2 border-emerald-500 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] uppercase tracking-wider font-extrabold bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full">📂 OPEN TEST WORKSPACE</span>
+              <h2 id="wsTestTitle" class="text-base sm:text-lg font-extrabold">TEST</h2>
+            </div>
+            <p id="wsTestMeta" class="text-xs text-slate-300 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="wsSaveStatusBadge" class="text-[11px] bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 px-2.5 py-1 rounded-full font-semibold">✅ Synced</span>
+            <button id="btnWsSaveTest" type="button" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">💾 Save Test</button>
+            <button id="btnWsViewResult" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">🏆 View Report Cards</button>
+            <button id="btnWsDupScan" type="button" class="bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 border border-sky-300/40 text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" title="Active Test aur Student Master mein duplicates check & clean karein">🛡️ Duplicate Check</button>
+            <button id="btnWsPrintAll" type="button" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">🖨️ Print All</button>
+            <button id="btnWsDeleteTest" type="button" class="bg-red-500/80 hover:bg-red-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer" title="Is test aur iska result delete karein">🗑️ Delete</button>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <!-- Subject Pills of Opened Test -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-slate-600 mr-1">Test Subjects:</span>
+            <div id="wsSubjectPills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- 3-Step Fast Action Bar -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <!-- Step 1: Template -->
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <div class="text-xs font-extrabold text-emerald-950">Step 1: Clean Marks Template</div>
+                  <span id="wsMasterCountBadge" class="text-[10px] font-bold bg-white text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded-full">0 Master</span>
+                </div>
+                <p class="text-[11px] text-emerald-800 mt-0.5">Sirf <strong>Roll No, Name, Father Name</strong> + is test ke subjects (Master Students auto-filled!).</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="btnWsDownloadTemplate" type="button" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-2.5 rounded-lg cursor-pointer shadow-sm">📥 Download Test Template</button>
+                <button id="btnWsOpenMasterUpload" type="button" class="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-bold py-2 px-2 rounded-lg cursor-pointer whitespace-nowrap" title="Pehle se Class Student Master upload karein">👥 Master</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Upload -->
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-indigo-950">Step 2: Marks Excel Upload Karein</div>
+                <p class="text-[11px] text-indigo-800 mt-0.5">Bhari hui Excel upload karein (Smart Auto-Detect on hai) ya manual marks entry karein.</p>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex gap-1.5">
+                  <label for="wsExcelUploadInput" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 px-3 rounded-lg cursor-pointer shadow-sm">📤 Upload Marks Excel</label>
+                  <input id="wsExcelUploadInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+                  <button id="btnWsManualEntry" type="button" class="bg-white hover:bg-indigo-100 text-indigo-800 border border-indigo-300 text-xs font-bold py-2 px-2.5 rounded-lg cursor-pointer" title="Open Quick Marks Entry Grid">✍️ Manual</button>
+                </div>
+                <div id="wsUploadStatus" class="text-[11px] font-semibold text-indigo-900 min-h-[14px]"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Save & Result -->
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex flex-col justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-amber-950">Step 3: Save &amp; Result Dekhein</div>
+                <p class="text-[11px] text-amber-900 mt-0.5">Marks save hote hi niche live result sheet taiyaar ho jati hai — yahin se print karein.</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button id="btnWsSaveAndResult" type="button" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 px-3 rounded-lg cursor-pointer shadow-sm">💾 Save &amp; Open Result Cards</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Result Sheet inside Opened Test -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-slate-800">📊 Is Test Ka Live Result (<span id="wsStudentCount">0</span> Students)</div>
+              <div id="wsKpiStrip" class="flex flex-wrap gap-2 text-[11px] font-bold"></div>
+            </div>
+            <div class="overflow-x-auto max-h-72 border border-slate-200 rounded-lg">
+              <table class="w-full text-xs text-left">
+                <thead id="wsResultThead" class="bg-slate-100 text-slate-700 sticky top-0"></thead>
+                <tbody id="wsResultTbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. DATE-WISE & CLASS-WISE ALL TESTS DIRECTORY -->
+      <div data-exam-cat="directory" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">📅 All Tests Directory (Test-Wise &amp; Date-Wise)</h2>
+            <p class="text-xs text-slate-500">Yahin se kisi bhi test ko <strong>Open</strong>, <strong>Report Cards View</strong>, ya <strong>Delete</strong> karein.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div id="testsDirModePills" class="flex gap-1 text-[11px] font-bold">
+              <button type="button" data-tmode="ALL" class="tmode-pill bg-slate-900 text-white px-2.5 py-1 rounded-full cursor-pointer">All</button>
+              <button type="button" data-tmode="Objective" class="tmode-pill bg-slate-100 hover:bg-amber-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">🎯 Objective</button>
+              <button type="button" data-tmode="Subjective" class="tmode-pill bg-slate-100 hover:bg-sky-100 text-slate-700 px-2.5 py-1 rounded-full cursor-pointer">📝 Subjective</button>
+            </div>
+            <select id="testsDirClassFilter" class="border border-slate-300 rounded-lg px-2 py-1.5 text-xs bg-white font-semibold">
+              <option value="ALL">All Classes</option>
+            </select>
+            <input id="testsDirSearch" type="text" placeholder="🔍 Search Test / Date..." class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs w-44 sm:w-52" />
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-60 border border-slate-200 rounded-lg">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 sticky top-0">
+              <tr>
+                <th class="px-3 py-2 font-bold">Date</th>
+                <th class="px-3 py-2 font-bold">Test / Exam Name</th>
+                <th class="px-3 py-2 font-bold">Class &amp; Sec</th>
+                <th class="px-3 py-2 font-bold">Mode &amp; Pattern</th>
+                <th class="px-3 py-2 font-bold">Subjects</th>
+                <th class="px-3 py-2 font-bold">Students</th>
+                <th class="px-3 py-2 font-bold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="testsDirectoryTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. SESSION & EDIT EXAM UTILITIES -->
+      <div data-exam-cat="sessions" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div id="sessionManagementCard" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">📅 Session Management</h2>
+          <p class="text-xs text-slate-500">Har academic session ke exams aur results alag rehte hain. Upar header ke session selector se session switch karein.</p>
+          <div class="flex gap-2">
+            <input id="newSessionInput" type="text" placeholder="e.g. 2026-2027" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <button id="btnAddSession" type="button" class="bg-slate-900 hover:bg-slate-700 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Add</button>
+          </div>
+          <div id="sessionsList" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">✏️ Edit / Delete Active Exam</h2>
+            <button id="btnDeleteActiveExam" type="button" class="text-xs bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold px-2.5 py-1 rounded-lg cursor-pointer">🗑️ Delete Exam</button>
+          </div>
+          <form id="editExamForm" class="space-y-2.5">
+            <input id="editExName" type="text" required placeholder="Exam Name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="editExClass" type="text" required placeholder="Class" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <input id="editExSection" type="text" placeholder="Section" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="editExDate" type="date" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+              <select id="editExType" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                <option value="Subjective">Subjective</option>
+                <option value="Objective">Objective</option>
+              </select>
+            </div>
+            <select id="editExFormat" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="standard">Standard (Single / Multi-Term PT + Exam)</option>
+              <option value="cbse_term1_term2">CBSE Term 1 + Term 2 Combined (Class 9th Format)</option>
+              <option value="cbse_annual_split">CBSE Annual Theory/Practical Split (Class 11th Format)</option>
+            </select>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2 rounded-lg cursor-pointer">💾 Save Exam Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 1-Click Next Session / Class Promotion (Skips Left/TC, Fresh Roll Nos, Keeps Permanent Unique ID) -->
+      <div data-exam-cat="sessions" class="bg-gradient-to-r from-emerald-50 via-teal-50 to-cyan-50 rounded-xl shadow-sm border border-emerald-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-emerald-950">🚀 Promote PASS Students to Next Session / Class</h2>
+            <p class="text-xs text-emerald-800">Sirf <strong>Active + PASS</strong> students copy honge (Left/TC students skip honge). Permanent <strong>Unique Student ID</strong> same rahegi, marks clear honge, aur naye class ke hisaab se fresh Roll No ban jayenge.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-emerald-900 mb-1">Target Exam (Destination)</label>
+            <select id="promoteTargetExamSelect" class="w-full border border-emerald-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-emerald-900 mb-1">New Class Roll No Mode</label>
+            <select id="promoteRollMode" class="w-full border border-emerald-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium">
+              <option value="renumber">Auto-Renumber 1, 2, 3... (Alphabetical)</option>
+              <option value="blank">Leave Roll No Blank (Assign Later)</option>
+              <option value="keep">Keep Previous Roll No</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-emerald-900 mb-1">New Stream (Optional Override)</label>
+            <input id="promoteStreamOverride" list="streamPresetsList" type="text" placeholder="Leave blank to keep student stream" class="w-full border border-emerald-300 rounded-lg px-2.5 py-2 text-xs bg-white" />
+          </div>
+          <div class="flex items-end">
+            <button id="btnPromoteStudentsNow" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-2 px-3 rounded-lg cursor-pointer shadow-sm">
+              🚀 Promote Active PASS Students
+            </button>
+          </div>
+        </div>
+        <div id="promoteStatusMsg" class="text-xs font-semibold text-emerald-900"></div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-slate-900">📚 Subjects for Active Exam</h2>
+          <select id="examManageSelect" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white"></select>
+        </div>
+
+        <form id="subjectForm" class="flex flex-wrap gap-2 items-end">
+          <div class="flex-1 min-w-[150px]">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Subject Name</label>
+            <input id="subjNameInput" type="text" required placeholder="e.g. Music Vocal / Physics" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div class="w-24">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Theory Max</label>
+            <input id="subjTheoryMaxInput" type="number" min="0" value="80" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm" />
+          </div>
+          <div class="w-24">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Practical Max</label>
+            <input id="subjPracMaxInput" type="number" min="0" value="20" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm" />
+          </div>
+          <div class="w-24">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Total Max</label>
+            <input id="subjMaxInput" type="number" min="1" value="100" required class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm" />
+          </div>
+          <label class="flex items-center gap-1.5 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-2 cursor-pointer" title="Additional subject ke marks Total & % mein nahi judte (alag row mein dikhte hain)">
+            <input id="subjIsAdditionalInput" type="checkbox" class="accent-amber-600 cursor-pointer" />
+            <span>Additional</span>
+          </label>
+          <button id="btnSubjSubmit" type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Add Subject</button>
+          <button id="btnSubjCancelEdit" type="button" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-3 py-2 rounded-lg cursor-pointer">Cancel</button>
+        </form>
+
+        <div id="subjectsList" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OFFICE REPORTS & ROLE-BASED EXCEL HUB -->
+    <section id="tab-reports" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="nav-reports" tabindex="0">
+      <div class="office-reports-controls no-print space-y-4">
+        <!-- Director / Management All-in-One Master Pack -->
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl p-5 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+              👔 Director &amp; Management Master Pack
+            </div>
+            <h2 class="text-lg font-extrabold">1-Click All-in-One 6-Sheet Professional Excel</h2>
+            <p class="text-xs text-slate-300">Executive Summary, Rank-wise Merit List, Subject-Wise Analysis, Compartment/Fail Watchlist, Official Class Broadsheet (TR), aur Absentee/Missing Audit — sab ek hi Excel file mein 6 alag formatted sheets mein ready!</p>
+          </div>
+          <button id="btnDownloadMasterPack" type="button" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-xl shadow-lg cursor-pointer whitespace-nowrap">
+            📥 Download 6-Sheet Master Excel
+          </button>
+        </div>
+
+        <!-- 6 Role-Based Instant Reports -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- 1. Principal Merit List -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-indigo-700">🎓 Principal / Notice Board</span>
+                <select id="meritTopLimit" class="border border-slate-300 rounded px-2 py-0.5 text-xs bg-slate-50">
+                  <option value="ALL">Full Class</option>
+                  <option value="3">Top 3</option>
+                  <option value="5">Top 5</option>
+                  <option value="10">Top 10</option>
+                </select>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Rank-Wise Merit &amp; Toppers List</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Highest se lowest % tak sorted merit list, rank, total, grade aur status ke saath.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="merit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="merit" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+
+          <!-- 2. Principal / PTM Compartment & Fail List -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-red-700">⚠️ Principal / PTM Action List</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Compartment &amp; Fail Watchlist</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Sirf Compartment/Fail bachche + unke weak subjects aur pass hone ke liye kitne marks kam rahe.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="compfail" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="compfail" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+
+          <!-- 3. Class Teacher Broadsheet / TR -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-teal-700">👩‍🏫 Class Teacher / Office Record</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Official Class Broadsheet (TR)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Roll-wise poori class ka register (har subject ke marks, total, %, grade, rank aur sign lines).</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="broadsheet" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="broadsheet" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+
+          <!-- 4. Management Subject-Wise Performance -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-amber-700">📈 Director / Management Review</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Subject-Wise Result &amp; Toppers</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Har subject ka Pass %, Class Average, Highest, Lowest, Distinction (≥75%) aur Subject Topper.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="subjects" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="subjects" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+
+          <!-- 5. Grade Distribution Matrix -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-purple-700">📊 CBSE Academic Audit</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Grade Distribution (A1 to E)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Overall aur subject-wise kitne bachchon ko A1, A2, B1, B2, C1, C2, D aur E grade mile.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="grades" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="grades" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+
+          <!-- 6. Absentee & Missing Data Audit -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase text-slate-700">🔍 Office Verification Sheet</span>
+              <h3 class="text-sm font-bold text-slate-900 mt-1">Absentee (AB) &amp; Missing Info List</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Kaun se bachche kis subject mein Absent (AB) the aur kiska DOB/Father Name/Photo missing hai.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-office-excel="absentee" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">📥 Excel</button>
+              <button type="button" data-office-print="absentee" class="flex-1 bg-slate-900 hover:bg-slate-700 text-white text-xs font-semibold py-2 rounded-lg cursor-pointer">🖨️ Preview / Print</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🎓 Complete / Stream-Wise Student Journey Dossier (by Permanent Unique ID) -->
+      <div class="office-reports-controls no-print bg-white rounded-xl border-2 border-indigo-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full mb-1">Permanent Unique ID Tracker</span>
+            <h2 class="text-base font-bold text-slate-900">🎓 Student Complete &amp; Stream-Wise Result Dossier</h2>
+            <p class="text-xs text-slate-500">Kisi bhi student ka poora ya part-wise / stream-wise record dekhein — chahe usne baar-baar stream change ki ho, roll no badla ho, ya Left/TC ho chuka ho.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Select Student (Unique ID / Name)</label>
+            <select id="dossierStudentSelect" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Filter by Stream</label>
+            <select id="dossierStreamFilter" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium">
+              <option value="ALL">All Streams (Complete Journey)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Filter by Session</label>
+            <select id="dossierSessionFilter" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs bg-white font-medium">
+              <option value="ALL">All Academic Sessions</option>
+            </select>
+          </div>
+          <div class="flex items-end gap-2">
+            <button id="btnPreviewStudentDossier" type="button" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs py-2 px-3 rounded-lg cursor-pointer shadow-sm">🖨️ View / Print</button>
+            <button id="btnExportStudentDossierExcel" type="button" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded-lg cursor-pointer shadow-sm">📥 Excel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🎫 Bulk Admit Cards / Hall Tickets Generator (Branded 2-per-A4) -->
+      <div class="office-reports-controls no-print bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 rounded-xl border border-amber-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-slate-950 px-2 py-0.5 rounded-full">🎫 Exam Operations</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1">Bulk Admit Cards / Hall Tickets Generator (2-per-Page A4)</h2>
+            <p class="text-xs text-slate-600">Active Test ya Class ke sabhi Active students ke branded Admit Cards (Logos, Photo, Roll No, Unique ID, Subjects, Venue, Signatures &amp; Cut-Line) 1 click mein print karein.</p>
+          </div>
+          <button id="btnGenerateBulkAdmitCards" type="button" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm cursor-pointer whitespace-nowrap">
+            🎫 Generate &amp; Preview Bulk Admit Cards
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Exam Timing</label>
+            <input id="admitExamTime" type="text" value="09:00 AM – 12:00 PM" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Exam Venue / Centre</label>
+            <input id="admitExamVenue" type="text" value="Dev Gurukul Campus, Dinarpur, Ambala" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Student Source</label>
+            <select id="admitStudentSource" class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 bg-white font-semibold">
+              <option value="auto">Auto (Active Test Students + Class Master)</option>
+              <option value="exam">Sirf Active Test ke Students</option>
+              <option value="master">Sirf Class Student Master (Active)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-700 mb-1">Exam Instructions (Admit Card par print hongi)</label>
+          <input id="admitInstructions" type="text" value="1. Report 20 minutes before exam time.  2. Bring this Admit Card &amp; School ID.  3. Mobile phones &amp; electronic gadgets are strictly prohibited." class="w-full border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+        </div>
+      </div>
+
+      <!-- Live Printable A4 Office Report Preview -->
+      <div id="officeReportPreviewWrap" class="hidden">
+        <div class="office-reports-controls no-print flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl p-3 mb-3">
+          <span id="officeReportPreviewTitle" class="text-sm font-bold text-indigo-950">Official Print Preview</span>
+          <div class="flex gap-2">
+            <button id="btnPrintOfficeSheetNow" type="button" class="bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg cursor-pointer shadow-sm">
+              🖨️ Print / Save This Report as PDF
+            </button>
+            <button id="btnCloseOfficePreview" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer">
+              Close
+            </button>
+          </div>
+        </div>
+        <div id="officeReportSheet" class="bg-white rounded-xl border border-slate-300 shadow-md p-6 overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & COMPLETE TOGGLES -->
+    <section id="tab-settings" class="tab-panel hidden space-y-4" role="tabpanel" aria-labelledby="nav-settings" tabindex="0">
+
+      <!-- Category-Wise Customizer Navigation & Live Search -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight">🎛️ Category-Wise Report Card Customizer</h2>
+            <p class="text-xs text-indigo-200">Har section, border, text, size aur toggle ko apni category se 1 click mein control karein — sabhi changes live auto-save hote hain.</p>
+          </div>
+          <input id="settingsSearchInput" type="text" placeholder="🔍 Search setting (logo, border, grade, font...)" class="w-full sm:w-72 bg-white/10 border border-white/25 text-white placeholder-indigo-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 outline-none" />
+        </div>
+        <div id="settingsCategoryPills" class="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <button type="button" data-cat="all" class="cat-pill bg-white text-slate-900 px-3 py-1.5 rounded-full cursor-pointer shadow-sm">✨ All Settings</button>
+          <button type="button" data-cat="cat-header" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">1. Header &amp; Borders</button>
+          <button type="button" data-cat="cat-student" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">2. Student Info</button>
+          <button type="button" data-cat="cat-marks" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">3. Marks &amp; Rules</button>
+          <button type="button" data-cat="cat-footer" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">4. Result &amp; Footer</button>
+          <button type="button" data-cat="cat-branding" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">5. Text &amp; Colors</button>
+          <button type="button" data-cat="cat-media" class="cat-pill bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full cursor-pointer">6. Logos &amp; Sizes</button>
+        </div>
+      </div>
+
+      <!-- Complete Card Element Toggles (Every Element ON/OFF) -->
+      <div data-settings-block="toggles" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">🎛️ Card Element Toggles (Har Cheez ON / OFF)</h2>
+            <p class="text-xs text-slate-500">Jo card par chahiye sirf wahi ON rakhein — changes turant live preview mein apply hote hain.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnAllTogglesOn" type="button" class="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 font-semibold px-3 py-1.5 rounded-lg cursor-pointer hover:bg-indigo-100">All ON</button>
+            <button id="btnMinimalToggles" type="button" class="text-xs bg-slate-100 text-slate-700 border border-slate-200 font-semibold px-3 py-1.5 rounded-lg cursor-pointer hover:bg-slate-200">Clean Minimal</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+          <div data-cat-box="cat-header" class="bg-slate-50 rounded-lg p-3 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase text-indigo-700 tracking-wide">1. Header &amp; Borders</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togLogoLeft" data-toggle="show_logo_left" type="checkbox" /> Left School Logo</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togLogoRight" data-toggle="show_logo_right" type="checkbox" /> Right Secondary Logo</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togTagline" data-toggle="show_tagline" type="checkbox" /> School Tagline</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAddress" data-toggle="show_address" type="checkbox" /> School Address</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSessionBadge" data-toggle="show_session_badge" type="checkbox" /> Session Badge</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togDocTitle" data-toggle="show_doc_title" type="checkbox" /> Report Card Title</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togWatermark" data-toggle="show_watermark" type="checkbox" /> Background Watermark</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togOuterBorder" data-toggle="show_outer_border" type="checkbox" /> Outer Card Border</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-amber-800"><input id="togInnerBorder" data-toggle="show_inner_border" type="checkbox" /> Inner Accent Border</label>
+          </div>
+
+          <div data-cat-box="cat-student" class="bg-slate-50 rounded-lg p-3 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase text-indigo-700 tracking-wide">2. Student Info</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togPhoto" data-toggle="show_photo" type="checkbox" /> Student Photo</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togDob" data-toggle="show_dob" type="checkbox" /> D.O.B.</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togFather" data-toggle="show_father" type="checkbox" /> Father's Name</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togMother" data-toggle="show_mother" type="checkbox" /> Mother's Name</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAdmNo" data-toggle="show_admission_no" type="checkbox" /> Admission No.</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togUniqueId" data-toggle="show_unique_id" type="checkbox" /> Unique Student ID</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togExamInInfo" data-toggle="show_exam_in_info" type="checkbox" /> Exam Name in Info Box</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togTestMeta" data-toggle="show_test_meta" type="checkbox" /> Test Date &amp; Pattern (JEE/NEET/Board)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togRollNo" data-toggle="show_roll_no" type="checkbox" /> Roll No.</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togClassInfo" data-toggle="show_class_info" type="checkbox" /> Class &amp; Section</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togCombineClassSec" data-toggle="combine_class_section" type="checkbox" /> Combine Class &amp; Section (1 Field)</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togShowStream" data-toggle="show_stream" type="checkbox" /> Show Stream (Science/Comm/Arts)</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-rose-800"><input id="togHideLeft" data-toggle="hide_left_students" type="checkbox" /> Hide Left / TC Students in Print</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAttend" data-toggle="show_attend" type="checkbox" /> Attendance</label>
+          </div>
+
+          <div data-cat-box="cat-marks" class="bg-slate-50 rounded-lg p-3 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase text-indigo-700 tracking-wide">3. Marks &amp; Smart Rules</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSectionBanner" data-toggle="show_section_banner" type="checkbox" /> Part A Section Banner</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togZebraRows" data-toggle="show_zebra_rows" type="checkbox" /> Table Zebra Striping</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togGrandTotal" data-toggle="show_grand_total" type="checkbox" /> Grand Total Row</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSno" data-toggle="show_sno" type="checkbox" /> S.No Column</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSubjGrade" data-toggle="show_subject_grade" type="checkbox" /> Subject Grade Col</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togMarksOutOf" data-toggle="show_marks_out_of" type="checkbox" /> Show Marks as X/Max (15/20, 70/80)</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-amber-900"><input id="togAdditionalMarksOutOf" data-toggle="show_additional_marks_out_of" type="checkbox" /> Additional Subject Marks as X/Max</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togMultiTerm" data-toggle="multi_term_mode" type="checkbox" /> Multi-Term (PT + Exam)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAddSubj" data-toggle="show_additional" type="checkbox" /> Additional Subject Row</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAddSubjTotal" data-toggle="add_subj_to_total" type="checkbox" /> Add Addl. Marks to Total</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togCoscholastic" data-toggle="show_coscholastic" type="checkbox" /> Co-Scholastic Table</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togCbseAddlGrades" data-toggle="show_cbse_addl_grades" type="checkbox" /> CBSE Addl. Subjects (Grades)</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togDisc5pt" data-toggle="show_discipline_5pt" type="checkbox" /> 5-Point Discipline (A–E)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togAutoRemarks" data-toggle="auto_remarks" type="checkbox" /> Smart Auto Remarks</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togPreflight" data-toggle="show_preflight" type="checkbox" /> Typo / Error Checker</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSubjectAnalytics" data-toggle="show_subject_analytics" type="checkbox" /> Subject Analytics Panel</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togAutoFit" data-toggle="auto_fit_print" type="checkbox" /> Auto-Fit 1-Page &amp; 2-per-Page Print</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-emerald-800"><input id="togHighContrastPrint" data-toggle="high_contrast_print" type="checkbox" /> High-Contrast Print Background</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togPerfBars" data-toggle="show_perf_bars" type="checkbox" /> Mini Performance Bars</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togClassAvg" data-toggle="show_class_avg" type="checkbox" /> Subject Avg % Column</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-amber-800"><input id="togExamLock" data-toggle="exam_locked" type="checkbox" /> 🔒 Lock Exam Marks</label>
+          </div>
+
+          <div data-cat-box="cat-footer" class="bg-slate-50 rounded-lg p-3 border border-slate-200 space-y-2">
+            <div class="text-xs font-bold uppercase text-indigo-700 tracking-wide">4. Result, Footer &amp; Print</div>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togResultBox" data-toggle="show_result_box" type="checkbox" /> Result Summary Box</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togPct" data-toggle="show_percentage" type="checkbox" /> Percentage</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togTotalMarks" data-toggle="show_total_marks" type="checkbox" /> Total Marks</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togOverallGrade" data-toggle="show_overall_grade" type="checkbox" /> Overall Grade</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togRank" data-toggle="show_rank" type="checkbox" /> Class Rank</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-amber-800"><input id="togMeritBadge" data-toggle="show_merit_badge" type="checkbox" /> Top 3 Merit Ribbon</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togStatus" data-toggle="show_result_status" type="checkbox" /> PASS / COMP / FAIL</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togPromotion" data-toggle="show_promotion" type="checkbox" /> Promotion Banner</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togRemarks" data-toggle="show_remarks" type="checkbox" /> Remarks Box</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togIssueDate" data-toggle="show_issue_date" type="checkbox" /> Date of Issue</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togGradingScale" data-toggle="show_grading_scale" type="checkbox" /> Grading Scale Table</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togSignatures" data-toggle="show_signatures" type="checkbox" /> Signatures Row</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togDigitalSigs" data-toggle="show_digital_sigs" type="checkbox" /> Digital Signatures</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="togStamp" data-toggle="show_stamp" type="checkbox" /> Principal Stamp</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togQr" data-toggle="show_qr" type="checkbox" /> Student Result QR Code</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togFooterContact" data-toggle="show_footer_contact" type="checkbox" /> Bottom Contact Strip</label>
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-indigo-900"><input id="togCutline" data-toggle="show_cutline" type="checkbox" /> 2-per-Page Scissor Cut-Line</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- School Branding & Rules -->
+        <div data-cat-box="cat-branding" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">🏫 School Branding, Terms &amp; Result Rules</h2>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">School Name</label>
+            <input id="cfgSchoolName" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline</label>
+            <input id="cfgTagline" type="text" placeholder="Powered by GENESIS CLASSES" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">School Address &amp; Contact</label>
+            <textarea id="cfgSchoolAddress" rows="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Report Card Title</label>
+              <input id="cfgDocTitle" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Part A Section Banner Text</label>
+              <input id="cfgSectionBanner" type="text" placeholder="Part A: Scholastic Performance" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Promotion Text</label>
+              <input id="cfgPromotionText" type="text" placeholder="Promoted to Next Class" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Date of Issue</label>
+              <input id="cfgIssueDate" type="text" placeholder="DD-MM-YYYY" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Signatures (Comma separated)</label>
+            <input id="cfgSignatures" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Bottom Footer Contact Strip (Reception / Principal / Website)</label>
+            <textarea id="cfgFooterContact" rows="2" placeholder="CONTACT NO: RECEPTION - ..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Co-Scholastic Area 1 Label</label>
+              <input id="cfgCoLabel1" type="text" placeholder="Health and Physical Education" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Co-Scholastic Area 2 Label</label>
+              <input id="cfgCoLabel2" type="text" placeholder="Discipline" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+            <div class="sm:col-span-2 text-[11px] font-bold uppercase text-indigo-700">✏️ Editable Card Labels (Har Heading Badlein)</div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Session Prefix</label>
+              <input id="cfgSessionPrefix" type="text" placeholder="ACADEMIC SESSION :" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Remarks Prefix</label>
+              <input id="cfgRemarksPrefix" type="text" placeholder="Class Teacher's Remarks :" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Date of Issue Prefix</label>
+              <input id="cfgIssuePrefix" type="text" placeholder="Date of Issue :" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <div>
+                            <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">QR Label</label>
+              <input id="cfgQrLabel" type="text" placeholder="STUDENT RESULT" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white" />
+              <p class="mt-1 text-[10px] leading-relaxed text-slate-500">Choose the information encoded in the QR below. School phone numbers, email addresses and websites are removed from school text. The QR contains readable text; it does not verify results online.</p>
+            </div>
+            <div class="sm:col-span-2 rounded-lg border border-indigo-200 bg-indigo-50/70 p-3 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wide text-indigo-800">QR Information (select what scanners can read)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-xs">
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="school_details" /> School name &amp; tagline</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="school_address" /> School address</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="session_exam" /> Academic session &amp; exam</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="student_name" /> Student name</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="father_name" /> Father's name</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="mother_name" /> Mother's name</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="class_section" /> Class &amp; section</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="roll_no" /> Roll number</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="admission_no" /> Admission number</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="dob" /> Date of birth</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="unique_id" /> Unique student ID</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="result_status" /> Result status</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="total_marks" /> Total marks</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="percentage" /> Percentage</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="overall_grade" /> Overall grade</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="class_rank" /> Class rank</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="subject_marks" /> Subject-wise marks</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="subject_grades" /> Subject-wise grades</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="attendance" /> Attendance</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="co_scholastic" /> Co-scholastic grades</label>
+                <label class="flex items-center gap-2"><input type="checkbox" data-qr-info="teacher_remarks" /> Teacher remarks</label>
+              </div>
+              <p class="text-[10px] text-slate-600">More selected details make a denser QR code. Uncheck private fields you do not want shared when scanned.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">Co-Scholastic Table Heading</label>
+              <input id="cfgCoHeading" type="text" placeholder="Co-Scholastic Areas (A–C) Grading Scale" class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+          </div>
+
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-indigo-900 uppercase">Multi-Term Component Labels &amp; Weightage</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Term 1 Label</label>
+                <input id="cfgTerm1Label" type="text" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Term 1 Max</label>
+                <input id="cfgTerm1Max" type="number" min="1" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Term 2 Label</label>
+                <input id="cfgTerm2Label" type="text" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600">Term 2 Max</label>
+                <input id="cfgTerm2Max" type="number" min="1" class="w-full border border-slate-300 rounded px-2 py-1 text-xs bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+            <div class="text-xs font-bold text-slate-700 uppercase">🎨 1-Click Color Presets</div>
+            <div class="flex flex-wrap gap-1.5" id="colorPresetsBar">
+              <button type="button" data-preset="navy" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#1a365d] text-white cursor-pointer">Royal Navy</button>
+              <button type="button" data-preset="emerald" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#065f46] text-white cursor-pointer">Emerald Gold</button>
+              <button type="button" data-preset="maroon" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#7f1d1d] text-white cursor-pointer">Maroon Ivory</button>
+              <button type="button" data-preset="teal" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#0f766e] text-white cursor-pointer">Teal Slate</button>
+              <button type="button" data-preset="bw" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#111827] text-white cursor-pointer">Classic B&amp;W</button>
+            </div>
+          </div>
+
+          <div class="sm:col-span-3 bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="text-xs font-bold text-slate-700 uppercase">🖌️ Overall Report Card Background</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1" for="cfgCardBackgroundMode">Background tone</label>
+                <select id="cfgCardBackgroundMode" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                  <option value="custom">Custom color</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1" for="cfgCardBackgroundColor">Custom background color</label>
+                <input id="cfgCardBackgroundColor" type="color" class="w-full h-10 rounded border border-slate-300 cursor-pointer" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">This changes the report-card canvas behind the sections. For print, enable Background graphics in the print dialog.</p>
+          </div>
+          <div class="sm:col-span-3 bg-indigo-50/60 border border-indigo-200 rounded-xl p-3 space-y-3">
+            <div>
+              <div class="text-xs font-bold text-indigo-900 uppercase">🎨 Category-wise Report Card Colors</div>
+              <p class="text-[11px] text-slate-600 mt-1">Choose a section and change its background, text, or divider/border color. Each color selection saves and applies automatically; use Reset to restore theme colors.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1" for="cfgCategoryColorTarget">Report card section</label>
+                <select id="cfgCategoryColorTarget" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                  <option value="header">School Header</option>
+                  <option value="student">Student Details</option>
+                  <option value="scholastic">Scholastic Performance Table</option>
+                  <option value="summary">Result Summary Cards</option>
+                  <option value="coscholastic">Co-Scholastic &amp; Discipline Tables</option>
+                  <option value="grading">Grading Scale</option>
+                  <option value="notes">Remarks &amp; Promotion</option>
+                  <option value="footer">Signatures, QR &amp; Contact Footer</option>
+                  <option value="badges">Session, Grade &amp; Result Badges</option>
+                </select>
+              </div>
+              <div class="flex items-end gap-2">
+                <button id="btnApplyCategoryColors" type="button" class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold px-3 py-2.5 rounded-lg cursor-pointer">Apply to Section</button>
+                <button id="btnResetCategoryColors" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-3 py-2.5 rounded-lg cursor-pointer">Reset</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1" for="cfgCategoryColorBg">Background</label>
+                <input id="cfgCategoryColorBg" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1" for="cfgCategoryColorText">Text</label>
+                <input id="cfgCategoryColorText" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1" for="cfgCategoryColorLine">Dividers &amp; Borders</label>
+                <input id="cfgCategoryColorLine" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+              </div>
+            </div>
+            <div class="rounded-lg border border-indigo-100 bg-white/80 p-2.5">
+              <div class="flex items-center justify-between gap-3">
+                <label class="text-[11px] font-semibold text-slate-700" for="cfgCategoryFontScale">Section text size</label>
+                <span id="lblCategoryFontScale" class="text-xs font-bold text-indigo-700">100%</span>
+              </div>
+              <input id="cfgCategoryFontScale" type="range" min="75" max="130" step="5" value="100" class="mt-1 w-full cursor-pointer accent-indigo-600" aria-describedby="categoryFontScaleHelp" />
+              <p id="categoryFontScaleHelp" class="mt-1 text-[10px] text-slate-500">Scales text in this section while keeping its heading and label sizes in proportion.</p>
+            </div>
+            <div id="categoryColorStatus" class="text-[10px] text-slate-500" aria-live="polite"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Passing %</label>
+              <input id="cfgPassingPct" type="number" min="1" max="100" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Compartment Limit</label>
+              <input id="cfgCompLimit" type="number" min="0" max="5" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Auto Grace Marks</label>
+              <input id="cfgGraceMarks" type="number" min="0" max="10" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Primary Color</label>
+              <input id="cfgPrimaryColor" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Accent Color</label>
+              <input id="cfgAccentColor" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Border Color</label>
+              <input id="cfgBorderColor" type="color" class="w-full h-9 rounded border border-slate-300 cursor-pointer" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Border Width (px)</label>
+              <input id="cfgBorderWidth" type="number" min="1" max="6" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">School Font (px)</label>
+              <input id="cfgSchoolFs" type="number" min="14" max="36" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Table Font (px)</label>
+              <input id="cfgTableFs" type="number" min="9" max="16" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Logos, Digital Signatures, Editable Grading Scale & Backup -->
+        <div data-cat-box="cat-media" class="space-y-4">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+            <h2 class="text-base font-bold text-slate-900">🖼️ Logos, Digital Signatures &amp; Stamp (WebP Compressed)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">School Logo (Left)</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevLogoLeft" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadLogoLeft" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearLogoLeft" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Secondary Logo (Right)</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevLogoRight" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadLogoRight" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearLogoRight" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Class Teacher Signature</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevSigTeacher" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadSigTeacher" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearSigTeacher" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Principal Signature</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevSigPrincipal" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadSigPrincipal" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearSigPrincipal" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">School / Principal Stamp</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevStamp" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadStamp" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearStamp" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Default Student Photo</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevPhoto" alt="" class="w-9 h-9 object-cover rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadStudentPhoto" type="file" accept="image/*" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearPhoto" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+              <div class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-lg p-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Dedicated Watermark Image (PNG/JPG — falls back to Left Logo)</label>
+                <div class="flex items-center gap-2">
+                  <img id="prevWatermark" alt="" class="w-9 h-9 object-contain rounded border border-slate-300 bg-white hidden shrink-0" />
+                  <input id="uploadWatermark" type="file" accept="image/png,image/jpeg,image/webp" class="text-xs flex-1 min-w-0" />
+                  <button id="btnClearWatermark" type="button" class="text-xs text-red-600 underline cursor-pointer">Clear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size, Scale & Auto-Fit Controls -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">📐 Size, Scale &amp; Auto-Fit Controls</h2>
+                <p class="text-xs text-slate-500">Logo, Photo, Watermark, Signature aur Grade/Result ka size chota-bada karein ya 1 click mein Auto-Fit karein.</p>
+              </div>
+              <button id="btnAutoFitSizes" type="button" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-3 py-1.5 rounded-lg cursor-pointer shadow-sm">⚡ Auto-Fit All Sizes</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Left Logo Size</span><span id="lblLogoLeftSize" class="text-indigo-700">74px</span></div>
+                <input id="cfgLogoLeftSize" type="range" min="40" max="115" value="74" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Right Logo Size</span><span id="lblLogoRightSize" class="text-indigo-700">74px</span></div>
+                <input id="cfgLogoRightSize" type="range" min="40" max="115" value="74" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Student Photo Size</span><span id="lblPhotoSize" class="text-indigo-700">78px</span></div>
+                <input id="cfgPhotoSize" type="range" min="52" max="110" value="78" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Signatures &amp; Stamp Size</span><span id="lblSigSize" class="text-indigo-700">40px</span></div>
+                <input id="cfgSigSize" type="range" min="26" max="70" value="40" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Watermark Size</span><span id="lblWatermarkSize" class="text-indigo-700">320px</span></div>
+                <input id="cfgWatermarkSize" type="range" min="140" max="460" value="320" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Watermark Opacity</span><span id="lblWatermarkOpacity" class="text-indigo-700">9%</span></div>
+                <input id="cfgWatermarkOpacity" type="range" min="4" max="25" value="9" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Watermark Position (Up / Down)</span><span id="lblWatermarkTop" class="text-indigo-700">56%</span></div>
+                <input id="cfgWatermarkTop" type="range" min="35" max="75" value="56" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Grade Scale Table Font</span><span id="lblGradeScaleFs" class="text-indigo-700">9.5px</span></div>
+                <input id="cfgGradeScaleFs" type="range" min="7.5" max="13" step="0.5" value="9.5" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Result / Grade Box Scale</span><span id="lblResultScale" class="text-indigo-700">100%</span></div>
+                <input id="cfgResultScale" type="range" min="80" max="125" step="5" value="100" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Outer Border Width (Blue)</span><span id="lblOuterBorderW" class="text-indigo-700">2px</span></div>
+                <input id="cfgOuterBorderSlider" type="range" min="1" max="8" step="0.5" value="2" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Inner Border Width (Orange)</span><span id="lblInnerBorderW" class="text-amber-600">2px</span></div>
+                <input id="cfgInnerBorderSlider" type="range" min="0" max="6" step="0.5" value="2" class="w-full accent-amber-500 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Student Info Font Size</span><span id="lblInfoFs" class="text-indigo-700">12px</span></div>
+                <input id="cfgInfoFsSlider" type="range" min="10" max="15" step="0.5" value="12" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold text-slate-600 mb-1"><span>Card Inner Padding</span><span id="lblCardPad" class="text-indigo-700">18px</span></div>
+                <input id="cfgCardPadSlider" type="range" min="10" max="28" step="1" value="18" class="w-full accent-indigo-600 cursor-pointer" />
+              </div>
+              <!-- Category-Wise Text Font Size Sliders + Per-Category Auto-Fit -->
+              <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 space-y-2.5 mt-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-indigo-900">1. Header Text Sizes</span>
+                  <button id="btnAutoFitHeader" type="button" class="text-[11px] bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-2.5 py-1 rounded-md cursor-pointer">⚡ Auto-Fit Header</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>School Name Font</span><span id="lblSchoolFsSlider" class="text-indigo-700">26px</span></div>
+                    <input id="cfgSchoolFsSlider" type="range" min="14" max="38" step="1" value="26" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Tagline Font</span><span id="lblTaglineFs" class="text-indigo-700">10.5px</span></div>
+                    <input id="cfgTaglineFs" type="range" min="8" max="18" step="0.5" value="10.5" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>School Address Font</span><span id="lblAddressFs" class="text-indigo-700">10px</span></div>
+                    <input id="cfgAddressFs" type="range" min="7.5" max="15" step="0.5" value="10" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Session Badge Font</span><span id="lblSessionFs" class="text-indigo-700">11.5px</span></div>
+                    <input id="cfgSessionFs" type="range" min="8" max="16" step="0.5" value="11.5" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Report Card Title Font</span><span id="lblTitleFs" class="text-indigo-700">15.5px</span></div>
+                    <input id="cfgTitleFs" type="range" min="10" max="24" step="0.5" value="15.5" class="w-full accent-indigo-600 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-emerald-900">2. Body, Marks Table &amp; Remarks Sizes</span>
+                  <button id="btnAutoFitBody" type="button" class="text-[11px] bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-2.5 py-1 rounded-md cursor-pointer">⚡ Auto-Fit Body</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Marks Table Font</span><span id="lblTableFsSlider" class="text-emerald-700">11px</span></div>
+                    <input id="cfgTableFsSlider" type="range" min="8" max="16" step="0.5" value="11" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Part A Banner Font</span><span id="lblBannerFs" class="text-emerald-700">12px</span></div>
+                    <input id="cfgBannerFs" type="range" min="9" max="16" step="0.5" value="12" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Co-Scholastic Font</span><span id="lblCoschFs" class="text-emerald-700">11px</span></div>
+                    <input id="cfgCoschFs" type="range" min="8" max="15" step="0.5" value="11" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Remarks Box Font</span><span id="lblRemarksFs" class="text-emerald-700">12px</span></div>
+                    <input id="cfgRemarksFs" type="range" min="9" max="16" step="0.5" value="12" class="w-full accent-emerald-600 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="sm:col-span-2 bg-amber-50/70 border border-amber-200 rounded-xl p-3 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase text-amber-900">3. Footer, Signatures &amp; Contact Sizes</span>
+                  <button id="btnAutoFitFooter" type="button" class="text-[11px] bg-amber-600 hover:bg-amber-700 text-white font-semibold px-2.5 py-1 rounded-md cursor-pointer">⚡ Auto-Fit Footer</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Signature Labels Font</span><span id="lblSigLabelFs" class="text-amber-700">9.5px</span></div>
+                    <input id="cfgSigLabelFs" type="range" min="7.5" max="14" step="0.5" value="9.5" class="w-full accent-amber-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-semibold text-slate-700 mb-0.5"><span>Bottom Contact Strip Font</span><span id="lblFooterContactFs" class="text-amber-700">9.5px</span></div>
+                    <input id="cfgFooterContactFs" type="range" min="7.5" max="14" step="0.5" value="9.5" class="w-full accent-amber-600 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 mt-1">
+                <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+                  <input id="togLogoBg" data-toggle="show_logo_bg" type="checkbox" class="accent-indigo-600 cursor-pointer" />
+                  <span>Logo Background Color</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <input id="cfgLogoBgColor" type="color" value="#ffffff" class="w-9 h-7 rounded border border-slate-300 cursor-pointer" />
+                  <label class="flex items-center gap-1.5 font-semibold text-indigo-800 cursor-pointer ml-2">
+                    <input id="togWatermarkOverlay" data-toggle="watermark_overlay" type="checkbox" class="accent-indigo-600 cursor-pointer" />
+                    <span>Watermark Above Table (Colored Rows par bhi dikhe)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Device Storage Health Meter -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-800">💾 Device Storage Health</span>
+              <span id="storageMeterText" class="font-semibold text-emerald-700">0 KB / 5 MB (0%)</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div id="storageMeterBar" class="bg-emerald-500 h-full rounded-full transition-all" style="width:1%"></div>
+            </div>
+            <p id="storageReminderText" class="text-[11px] text-slate-500">Data stays 100% private on your device. Use Backup JSON periodically for safety.</p>
+          </div>
+
+          <!-- Editable Grading Scale -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-900">📊 Editable Grading Scale</h2>
+              <button id="btnResetGradingScale" type="button" class="text-xs text-indigo-700 hover:underline font-semibold cursor-pointer">Reset CBSE Scale</button>
+            </div>
+            <div id="gradingScaleEditor" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Save & Backup Controls -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-wrap gap-2">
+            <button id="btnSaveSettings" type="button" class="bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer shadow-sm">
+              💾 Save Settings
+            </button>
+            <button id="btnBackupJson" type="button" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg cursor-pointer">
+              ⬇ Backup JSON
+            </button>
+            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold px-3.5 py-2 rounded-lg cursor-pointer">
+              ⬆ Load Backup
+              <input id="inputRestoreJson" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btnResetDefaults" type="button" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-sm font-semibold px-3.5 py-2 rounded-lg cursor-pointer">
+              ↺ Reset Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <!-- STUDENT-WISE SUBJECT ROLE MODAL (MAIN / ADDITIONAL / SKIP) -->
+  <div id="studentSubjectModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="stuSubjModalTitle" class="text-sm sm:text-base font-extrabold">📚 Student-Wise Subjects</h3>
+          <p class="text-[11px] text-indigo-200">Is student ka custom additional subject aur marks set karein; neeche listed subjects ko <strong>Main</strong>, <strong>Additional</strong>, ya <strong>Skip</strong> karein.</p>
+        </div>
+        <button id="btnCloseStuSubjModal" type="button" class="text-white/80 hover:text-white text-xl font-bold px-2 cursor-pointer">×</button>
+      </div>
+      <div id="stuSubjModalBody" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <button id="btnResetStuSubjRoles" type="button" class="text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-300 px-3 py-1.5 rounded-lg cursor-pointer">↺ Reset to Class Default</button>
+        <div class="flex gap-2">
+          <button id="btnCancelStuSubjModal" type="button" class="text-xs font-semibold text-slate-700 bg-white border border-slate-300 px-3.5 py-2 rounded-lg cursor-pointer">Cancel</button>
+          <button id="btnSaveStuSubjModal" type="button" class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-lg cursor-pointer shadow-sm">💾 Save &amp; Update Result</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMART EXCEL AUTO-DETECT PREVIEW MODAL -->
+  <div id="smartExcelModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold tracking-tight flex items-center gap-2">🧠 Smart Excel Auto-Detect &amp; Cleaner</h3>
+          <p id="smartExcelFileLabel" class="text-xs text-indigo-200 mt-0.5">Columns aur messy rows automatically clean aur match ho gaye hain — 1-click check karke import karein.</p>
+        </div>
+        <button id="btnCloseSmartExcel" type="button" class="text-slate-300 hover:text-white text-xl font-bold px-2 py-1 rounded-lg cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Sheet & Header Controls + Detection Summary -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Excel Sheet</label>
+            <select id="smartSheetSelect" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm bg-white font-medium"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Detected Header Row</label>
+            <select id="smartHeaderRowSelect" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm bg-white font-medium"></select>
+          </div>
+          <div class="flex flex-col justify-center">
+            <div id="smartDetectStats" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 leading-snug"></div>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-semibold text-indigo-900 bg-indigo-50/70 border border-indigo-200 rounded-lg px-3 py-2 cursor-pointer">
+          <input id="chkSmartAutoAddSubjects" type="checkbox" checked class="accent-indigo-600 cursor-pointer" />
+          <span>Agar Excel mein naye subjects milte hain toh is Exam mein automatically add kar dein</span>
+        </label>
+
+        <!-- Column Mapping Table -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h4 class="text-xs font-bold uppercase tracking-wide text-slate-600">1. Auto-Detected Column Mapping (Aap kisi bhi column ko badal sakte hain)</h4>
+          </div>
+          <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-60">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-700 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2 font-bold">Excel Column</th>
+                  <th class="px-3 py-2 font-bold">Sample Values</th>
+                  <th class="px-3 py-2 font-bold">Auto-Detected Target</th>
+                </tr>
+              </thead>
+              <tbody id="smartMappingTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cleaned Preview -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wide text-slate-600 mb-1.5">2. Cleaned Data Preview (Pehle 4 Students)</h4>
+          <div class="border border-slate-200 rounded-xl overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead id="smartPreviewThead" class="bg-indigo-50 text-indigo-950"></thead>
+              <tbody id="smartPreviewTbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <span id="smartModalHint" class="text-xs text-slate-600">Messy cells (jaise <code>15/20</code>, <code>Absent</code>, extra spaces) automatically clean honge.</span>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelSmartExcel" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button id="btnConfirmSmartExcel" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm cursor-pointer">✅ Confirm &amp; Import Students</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/app.js?v=3.0.29"></script>
+</body>
+</html>
