@@ -6409,8 +6409,14 @@ const PENDING_SQLITE_SAVE_KEY = `${STORAGE_KEY}_pending_sqlite`;
       let rows = block.rows;
       let suffix = '';
       if (type === 'merit') {
-        const lim = document.getElementById('meritTopLimit').value;
-        if (lim !== 'ALL') { rows = rows.slice(0, Number(lim)); suffix = ` (TOP ${lim})`; }
+        const rawLim = document.getElementById('meritTopLimit').value;
+        if (rawLim !== 'ALL') {
+          const safeLim = /^\d+$/.test(rawLim) ? Number(rawLim) : NaN;
+          if (Number.isFinite(safeLim) && safeLim > 0) {
+            rows = rows.slice(0, safeLim);
+            suffix = ` (TOP ${safeLim})`;
+          }
+        }
       }
       const sess = getActiveSession();
       const cfg = state.config;
