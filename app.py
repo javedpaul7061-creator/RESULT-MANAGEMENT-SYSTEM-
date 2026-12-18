@@ -834,7 +834,7 @@ function restoreBackup(name) {{
         if self.path.startswith("/api/backup/download/"):
             request_path = urllib.parse.urlsplit(self.path).path
             filename = urllib.parse.unquote(request_path[len("/api/backup/download/"):])
-            if "/" in filename or "\\" in filename or ".." in filename or not filename.endswith(".db"):
+            if not re.fullmatch(r"[A-Za-z0-9._-]+\.db", filename):
                 self._send_json(400, {"ok": False, "error": "Invalid filename"})
                 return
             backup_root = os.path.realpath(BACKUP_DIR)
