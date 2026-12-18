@@ -7958,7 +7958,13 @@
       let suffix = '';
       if (type === 'merit') {
         const lim = document.getElementById('meritTopLimit').value;
-        if (lim !== 'ALL') { rows = rows.slice(0, Number(lim)); suffix = ` (TOP ${lim})`; }
+        if (lim !== 'ALL') {
+          const limNum = Number.parseInt(lim, 10);
+          if (Number.isFinite(limNum) && limNum > 0) {
+            rows = rows.slice(0, limNum);
+            suffix = ` (TOP ${limNum})`;
+          }
+        }
       }
       const sess = getActiveSession();
       const cfg = state.config;
